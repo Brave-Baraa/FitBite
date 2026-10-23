@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using FitBite.Services;
 
 namespace FitBite
 {
@@ -16,8 +17,10 @@ namespace FitBite
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
+
+            builder.Services.AddSingleton<DatabaseService>();
 
             return builder.Build();
         }

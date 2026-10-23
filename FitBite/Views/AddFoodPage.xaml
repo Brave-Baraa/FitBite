@@ -1,0 +1,57 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitBite.Views.AddFoodPage"
+             Title="إضافة طعام"
+             BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="15">
+
+        <!-- شريط البحث -->
+        <Frame Grid.Row="0" BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="0">
+            <SearchBar Placeholder="ابحث عن أكلة (مثال: بيض، رز، دجاج)..." 
+                       BackgroundColor="Transparent" 
+                       CancelButtonColor="#2196F3" 
+                       TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
+        </Frame>
+
+        <!-- قائمة نتائج البحث (مربوطة بـ FoodItem لاحقاً) -->
+        <CollectionView Grid.Row="1" SelectionMode="Single">
+            <!-- ده شكل داتا تجريبية لحد ما نربطها بالداتابيز -->
+            <CollectionView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>بيضة مسلوقة</x:String>
+                    <x:String>أرز أبيض مطبوخ</x:String>
+                    <x:String>صدر دجاج مشوي</x:String>
+                </x:Array>
+            </CollectionView.ItemsSource>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="10" HasShadow="False" BorderColor="{AppThemeBinding Light=#EEEEEE, Dark=#333333}" Padding="15" Margin="0,0,0,10">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding .}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}"/>
+                                <Label Text="لكل 100 جرام" FontSize="12" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            </VerticalStackLayout>
+
+                            <!-- زرار الإضافة السريعة -->
+                            <Button Grid.Column="1" Text="+" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1565C0}" TextColor="{AppThemeBinding Light=#1565C0, Dark=#BBDEFB}" FontAttributes="Bold" VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- زرار إنشاء أكلة جديدة لو مش في الداتابيز -->
+        <Button Grid.Row="2" Text="إنشاء أكلة جديدة" 
+                BackgroundColor="Transparent" 
+                TextColor="#2196F3" 
+                BorderColor="#2196F3" 
+                BorderWidth="1.5" 
+                FontAttributes="Bold" 
+                CornerRadius="12" 
+                HeightRequest="50"/>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,262 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitBite.Views.HomePage"
+             Title="الرئيسية"
+             BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- الهيدر -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="الملخص اليومي" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
+                <Label Text="استهلاك اليوم" FontSize="14" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" />
+            </VerticalStackLayout>
+
+            <!-- كارت السعرات الحرارية -->
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="السعرات الحرارية" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#424242, Dark=#E0E0E0}"/>
+
+                    <!-- شريط السعرات مربوط بـ CalorieProgress -->
+                    <ProgressBar Progress="{Binding CalorieProgress}" ProgressColor="#2196F3" HeightRequest="8" />
+
+                    <Grid ColumnDefinitions="*,*">
+                        <!-- ربط المستهلك والهدف -->
+                        <Label Grid.Column="0" Text="{Binding ConsumedCalories, StringFormat='المستهلك: {0}'}" TextColor="{AppThemeBinding Light=#616161, Dark=#A0A0A0}" FontSize="13" />
+                        <Label Grid.Column="1" Text="{Binding TargetCalories, StringFormat='الهدف: {0}'}" HorizontalOptions="End" TextColor="{AppThemeBinding Light=#616161, Dark=#A0A0A0}" FontSize="13" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- كارت متتبع المياه (أزرق) -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#EBF5FB, Dark=#0D2438}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#BBDEFB, Dark=#154360}" Padding="15">
+                <Grid ColumnDefinitions="Auto, *, Auto">
+                    <Label Grid.Column="0" Text="💧" FontSize="24" VerticalOptions="Center" Margin="0,0,15,0"/>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="المياه" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#2980B9, Dark=#5DADE2}"/>
+                        <!-- ربط أرقام المياه -->
+                        <Label FontSize="13" TextColor="{AppThemeBinding Light=#5D6D7E, Dark=#ABB2B9}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding ConsumedWater}" />
+                                    <Span Text=" / " />
+                                    <Span Text="{Binding TargetWater}" />
+                                    <Span Text=" لتر" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+
+                    <!-- شريط المياه مربوط بـ WaterProgress -->
+                    <ProgressBar Grid.Column="2" Progress="{Binding WaterProgress}" ProgressColor="#3498DB" WidthRequest="90" HeightRequest="6" VerticalOptions="Center" />
+                </Grid>
+            </Frame>
+
+            <!-- كروت الماكروز -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+
+                <!-- بروتين (أحمر) -->
+                <Frame Grid.Column="0" BackgroundColor="{AppThemeBinding Light=#FDEDEC, Dark=#331E1C}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label Text="🥩" FontSize="20" HorizontalOptions="Center"/>
+                        <Label Text="بروتين" FontSize="13" TextColor="{AppThemeBinding Light=#757575, Dark=#EC7063}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding ConsumedProtein, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#E74C3C, Dark=#F1948A}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- كارب (قمحي/بني) -->
+                <Frame Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#F5EEE8, Dark=#2D241E}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label Text="🍚" FontSize="20" HorizontalOptions="Center"/>
+                        <Label Text="كارب" FontSize="13" TextColor="{AppThemeBinding Light=#8D6E63, Dark=#BCAAA4}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding ConsumedCarbs, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#5D4037, Dark=#D7CCC8}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- دهون (أصفر) -->
+                <Frame Grid.Column="2" BackgroundColor="{AppThemeBinding Light=#FEF9E7, Dark=#332D1A}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label Text="🧈" FontSize="20" HorizontalOptions="Center"/>
+                        <Label Text="دهون" FontSize="13" TextColor="{AppThemeBinding Light=#757575, Dark=#F5B041}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding ConsumedFats, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#F39C12, Dark=#F8C471}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- منطقة الأداء -->
+            <VerticalStackLayout Spacing="15" Margin="0,15,0,20">
+                <Label Text="أداء الشهر" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
+
+                <!-- مربع الاستريك -->
+                <Frame WidthRequest="90" HeightRequest="90" BackgroundColor="{AppThemeBinding Light=#FFF3E0, Dark=#3E2723}" CornerRadius="15" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Center" Padding="10">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                        <Image Source="fire.gif" IsAnimationPlaying="True" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center"/>
+                        <Label Text="5 أيام" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#E65100, Dark=#FFB300}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- تقويم أداء الشهر (التقويم هيتعمله Binding في خطوة متقدمة، حالياً سايبينه كشكل مبدئي) -->
+                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="15">
+                    <VerticalStackLayout Spacing="15">
+
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="أكتوبر 2026" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" VerticalOptions="Center"/>
+                            <Frame Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1565C0}" Padding="8,4" CornerRadius="6" HasShadow="False" BorderColor="Transparent">
+                                <Label Text="الالتزام: 85%" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#1976D2, Dark=#BBDEFB}" />
+                            </Frame>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="8">
+
+                            <!-- رأس الجدول -->
+                            <Label Grid.Row="0" Grid.Column="0" Text="ح" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="1" Text="ن" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="2" Text="ث" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="3" Text="ر" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="4" Text="خ" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="5" Text="ج" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+                            <Label Grid.Row="0" Grid.Column="6" Text="س" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
+
+                            <!-- أسبوع 1 -->
+                            <Frame Grid.Row="1" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="1" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="2" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#FFC107" HasShadow="False">
+                                <Label Text="3" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#F44336" HasShadow="False">
+                                <Label Text="4" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="5" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="6" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="1" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="7" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- أسبوع 2 -->
+                            <Frame Grid.Row="2" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="8" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="9" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#F44336" HasShadow="False">
+                                <Label Text="10" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="11" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
+                                <Label Text="12" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="13" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="2" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="14" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- باقي الأسابيع شفافة (أيام قادمة) -->
+                            <!-- أسبوع 3 -->
+                            <Frame Grid.Row="3" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="15" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="16" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="17" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="18" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="19" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="20" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="3" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="21" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- أسبوع 4 -->
+                            <Frame Grid.Row="4" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="22" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="23" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="24" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="25" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="26" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="27" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="4" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="28" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                            <!-- أسبوع 5 -->
+                            <Frame Grid.Row="5" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="29" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="5" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="30" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+                            <Frame Grid.Row="5" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
+                                <Label Text="31" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Frame>
+
+                        </Grid>
+
+                        <!-- دليل الألوان -->
+                        <FlexLayout Wrap="Wrap" JustifyContent="Center" AlignItems="Center" Margin="0,5,0,0">
+                            <HorizontalStackLayout Spacing="5" Margin="8,0">
+                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#4CAF50" VerticalOptions="Center"/>
+                                <Label Text="ملتزم" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="5" Margin="8,0">
+                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#FFC107" VerticalOptions="Center"/>
+                                <Label Text="نسيت أسجل" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="5" Margin="8,0">
+                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#F44336" VerticalOptions="Center"/>
+                                <Label Text="غير ملتزم" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="5" Margin="8,0">
+                                <Border WidthRequest="12" HeightRequest="12" StrokeShape="RoundRectangle 4" BackgroundColor="Transparent" Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#444444}" StrokeThickness="1" VerticalOptions="Center"/>
+                                <Label Text="أيام قادمة" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </FlexLayout>
+
+                        <!-- كارت تفاصيل اليوم -->
+                        <Frame BackgroundColor="{AppThemeBinding Light=#FFEBEE, Dark=#3E2021}" CornerRadius="10" Padding="12" HasShadow="False" BorderColor="Transparent" Margin="0,5,0,0">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="تفاصيل يوم 4 أكتوبر:" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#C62828, Dark=#EF9A9A}" />
+                                <Label Text="تجاوزت السعرات المسموحة اليوم. يرجى الالتزام غداً." FontSize="13" TextColor="{AppThemeBinding Light=#424242, Dark=#E0E0E0}" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

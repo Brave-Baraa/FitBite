@@ -1,15 +1,17 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FitBite.Services;
 
 namespace FitBite
 {
     public partial class App : Application
     {
-        public App()
+        public App(DatabaseService databaseService)
         {
             InitializeComponent();
+
+            Task.Run(async () => await databaseService.InitAsync());
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(IActivationState activationState)
         {
             return new Window(new AppShell());
         }

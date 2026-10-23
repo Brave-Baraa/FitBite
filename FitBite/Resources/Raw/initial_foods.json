@@ -1,0 +1,38 @@
+[
+  {
+    "NameAr": "صدور دجاج",
+    "NameEn": "Raw Chicken Breast",
+    "Calories": 120.0,
+    "Protein": 22.5,
+    "Carbs": 0.0,
+    "Fats": 2.6,
+    "IsCustomMeal": false
+  },
+  {
+    "NameAr": "أرز أبيض",
+    "NameEn": "Raw White Rice",
+    "Calories": 360.0,
+    "Protein": 6.6,
+    "Carbs": 79.0,
+    "Fats": 0.5,
+    "IsCustomMeal": false
+  },
+  {
+    "NameAr": "بيض مسلوق",
+    "NameEn": "Boiled Whole Egg",
+    "Calories": 70.0,
+    "Protein": 6.0,
+    "Carbs": 0.5,
+    "Fats": 5.0,
+    "IsCustomMeal": false
+  },
+  {
+    "NameAr": "شوفان",
+    "NameEn": "Oats",
+    "Calories": 389.0,
+    "Protein": 16.9,
+    "Carbs": 66.3,
+    "Fats": 6.9,
+    "IsCustomMeal": false
+  }
+]

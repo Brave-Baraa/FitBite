@@ -1,14 +1,33 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="FitBite.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:FitBite"
-    Title="FitBite">
+    xmlns:views="clr-namespace:FitBite.Views"
+    Shell.FlyoutBehavior="Disabled">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- ستايل التاب بار الزجاجي وأيقونات فقط -->
+    <Shell.Resources>
+        <Style TargetType="TabBar">
+            <!-- ألوان شبه شفافة لتأثير الجلاس (الرقمين CC في الأول للشفافية) -->
+            <Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC1E1E1E}" />
+            <Setter Property="Shell.TabBarTitleColor" Value="Transparent" />
+            <!-- إخفاء الأسماء تماماً -->
+            <Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light=#9E9E9E, Dark=#757575}" />
+            <Setter Property="Shell.TabBarForegroundColor" Value="#2196F3" />
+            <!-- لون الأيقونة النشطة -->
+        </Style>
+    </Shell.Resources>
+
+    <TabBar>
+        <Tab Icon="home_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
+        </Tab>
+        <Tab Icon="diet_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:DietPage}" Route="DietPage" />
+        </Tab>
+        <Tab Icon="settings_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" Route="SettingsPage" />
+        </Tab>
+    </TabBar>
 
 </Shell>
