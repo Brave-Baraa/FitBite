@@ -1,57 +1,441 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:FitBite.Helpers"
+             xmlns:vm="clr-namespace:FitBite.ViewModels"
              x:Class="FitBite.Views.AddFoodPage"
-             Title="إضافة طعام"
-             BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}">
+             x:DataType="vm:AddFoodPageViewModel"
+             Title="{helpers:Translate Nav_AddFood}"
+             BackgroundColor="{AppThemeBinding Light=#EEF2F7, Dark=#0D1117}">
 
-    <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="15">
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
 
-        <!-- شريط البحث -->
-        <Frame Grid.Row="0" BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="0">
-            <SearchBar Placeholder="ابحث عن أكلة (مثال: بيض، رز، دجاج)..." 
-                       BackgroundColor="Transparent" 
-                       CancelButtonColor="#2196F3" 
-                       TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
-        </Frame>
+        <Border Grid.Row="0"
+                Margin="16,12,16,8"
+                StrokeShape="RoundRectangle 14"
+                Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                Padding="4">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                <Button Grid.Column="0"
+                        Text="{helpers:Translate AddFood_TabLog}"
+                        Command="{Binding SwitchToLogModeCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        HeightRequest="38"
+                        CornerRadius="10">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsLogMode}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#2E7D32" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
 
-        <!-- قائمة نتائج البحث (مربوطة بـ FoodItem لاحقاً) -->
-        <CollectionView Grid.Row="1" SelectionMode="Single">
-            <!-- ده شكل داتا تجريبية لحد ما نربطها بالداتابيز -->
-            <CollectionView.ItemsSource>
-                <x:Array Type="{x:Type x:String}">
-                    <x:String>بيضة مسلوقة</x:String>
-                    <x:String>أرز أبيض مطبوخ</x:String>
-                    <x:String>صدر دجاج مشوي</x:String>
-                </x:Array>
-            </CollectionView.ItemsSource>
+                <Button Grid.Column="1"
+                        Text="{helpers:Translate AddFood_TabMyFoods}"
+                        Command="{Binding SwitchToMyFoodsModeCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        HeightRequest="38"
+                        CornerRadius="10">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsMyFoodsMode}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#2E7D32" />
+                            <Setter Property="TextColor" Value="White" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </Border>
 
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="10" HasShadow="False" BorderColor="{AppThemeBinding Light=#EEEEEE, Dark=#333333}" Padding="15" Margin="0,0,0,10">
-                        <Grid ColumnDefinitions="*, Auto">
-                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                <Label Text="{Binding .}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}"/>
-                                <Label Text="لكل 100 جرام" FontSize="12" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="1" Padding="16,0,16,8" Spacing="10">
 
-                            <!-- زرار الإضافة السريعة -->
-                            <Button Grid.Column="1" Text="+" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1565C0}" TextColor="{AppThemeBinding Light=#1565C0, Dark=#BBDEFB}" FontAttributes="Bold" VerticalOptions="Center"/>
-                        </Grid>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <Border IsVisible="False"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0"
+                    BackgroundColor="#26D49400"
+                    Padding="10,8">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsTargetDateEditable}" Value="False">
+                        <Setter Property="IsVisible" Value="True" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{helpers:Translate Calendar_ReadOnlyNotice}"
+                       FontSize="12"
+                       TextColor="{AppThemeBinding Light=#8A5A00, Dark=#FFD54F}"
+                       LineBreakMode="WordWrap" />
+            </Border>
 
-        <!-- زرار إنشاء أكلة جديدة لو مش في الداتابيز -->
-        <Button Grid.Row="2" Text="إنشاء أكلة جديدة" 
-                BackgroundColor="Transparent" 
-                TextColor="#2196F3" 
-                BorderColor="#2196F3" 
-                BorderWidth="1.5" 
-                FontAttributes="Bold" 
-                CornerRadius="12" 
-                HeightRequest="50"/>
+            <Border IsVisible="{Binding IsLogMode}"
+                    StrokeShape="RoundRectangle 14"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="12,8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <HorizontalStackLayout Spacing="4">
+                            <Label Text="{helpers:Translate AddFood_TargetDate}"
+                                   FontSize="11"
+                                   TextColor="Gray" />
+                            <Label Text="{Binding TargetDateText}"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#0288D1" />
+                        </HorizontalStackLayout>
+
+                        <Picker x:Name="MealSectionPicker"
+                                Title="{helpers:Translate AddFood_MealSection}"
+                                ItemsSource="{Binding AvailableSections}"
+                                SelectedItem="{Binding SelectedSection}"
+                                IsEnabled="{Binding IsTargetDateEditable}" />
+                    </VerticalStackLayout>
+
+                    <Button Grid.Column="1"
+                            Text="+"
+                            Command="{Binding StartCreateFoodCommand}"
+                            BackgroundColor="#1F2E7D32"
+                            TextColor="#2E7D32"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            WidthRequest="42"
+                            HeightRequest="42"
+                            CornerRadius="12"
+                            Padding="0"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Border Grid.Column="0"
+                        StrokeShape="RoundRectangle 14"
+                        Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                        Padding="10,2">
+                    <SearchBar Text="{Binding SearchQuery}"
+                               SearchCommand="{Binding SearchCommand}"
+                               Placeholder="{helpers:Translate AddFood_SearchPlaceholder}"
+                               BackgroundColor="Transparent" />
+                </Border>
+
+                <Button Grid.Column="1"
+                        IsVisible="{Binding IsMyFoodsMode}"
+                        Text="+"
+                        Command="{Binding StartCreateFoodCommand}"
+                        BackgroundColor="#2E7D32"
+                        TextColor="White"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        WidthRequest="46"
+                        HeightRequest="46"
+                        CornerRadius="14"
+                        Padding="0" />
+            </Grid>
+
+            <Border IsVisible="{Binding ShowAddMissingFoodOption}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="#552E7D32"
+                    StrokeThickness="1"
+                    BackgroundColor="#1F2E7D32"
+                    Padding="12,10">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding StartAddMissingFoodCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                    <Label Grid.Column="0"
+                           Text="{Binding AddMissingFoodPromptText}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#2E7D32"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="+"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#2E7D32"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#2E7D32"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="True">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding StatusMessage}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </VerticalStackLayout>
+
+        <Border Grid.Row="2"
+                IsVisible="{Binding HasSelectedFood}"
+                Margin="16,0,16,10"
+                StrokeShape="RoundRectangle 16"
+                Stroke="#662E7D32"
+                StrokeThickness="1.5"
+                BackgroundColor="{AppThemeBinding Light=#E6FFFFFF, Dark=#E6161B22}"
+                Padding="14">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Label Grid.Column="0"
+                           Text="{Binding SelectedFood.DisplayName}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="✕"
+                            Clicked="OnClearSelectedFoodClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="Gray"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            Padding="0" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                    <Entry Grid.Column="0"
+                           Text="{Binding GramsText}"
+                           Placeholder="{helpers:Translate AddFood_WeightGrams}"
+                           Keyboard="Numeric"
+                           IsEnabled="{Binding IsTargetDateEditable}" />
+
+                    <Button Grid.Column="1"
+                            Text="{helpers:Translate Common_Add}"
+                            Command="{Binding LogSelectedFoodCommand}"
+                            IsEnabled="{Binding IsTargetDateEditable}"
+                            BackgroundColor="#2E7D32"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            Padding="18,0" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                        <Label Text="{helpers:Translate Home_Calories}" FontSize="11" TextColor="Gray" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PreviewCalories, StringFormat='{0:0}'}" FontSize="13" FontAttributes="Bold" TextColor="#2E7D32" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{helpers:Translate Home_Protein}" FontSize="11" TextColor="Gray" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PreviewProtein, StringFormat='{0:0.#}g'}" FontSize="13" FontAttributes="Bold" TextColor="#1976D2" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="{helpers:Translate Home_Carbs}" FontSize="11" TextColor="Gray" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PreviewCarbs, StringFormat='{0:0.#}g'}" FontSize="13" FontAttributes="Bold" TextColor="#F57C00" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                        <Label Text="{helpers:Translate Home_Fat}" FontSize="11" TextColor="Gray" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PreviewFats, StringFormat='{0:0.#}g'}" FontSize="13" FontAttributes="Bold" TextColor="#8E24AA" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Label Text="{helpers:Translate AddFood_NoResults}"
+                   IsVisible="{Binding ShowNoResultsLabel}"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   Margin="0,24,0,0" />
+
+            <CollectionView IsVisible="{Binding IsLogMode}"
+                            ItemsSource="{Binding SearchResults}"
+                            Margin="16,0,16,12">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FoodItemDisplay">
+                        <Border StrokeShape="RoundRectangle 14"
+                                Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                                StrokeThickness="1"
+                                BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                                Padding="14,10">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLogFoodItemTapped" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding DisplayName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation" />
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding Protein, StringFormat='P: {0:0.#}g'}" FontSize="11" TextColor="#1976D2" />
+                                        <Label Text="{Binding Carbs, StringFormat='C: {0:0.#}g'}" FontSize="11" TextColor="#F57C00" />
+                                        <Label Text="{Binding Fats, StringFormat='F: {0:0.#}g'}" FontSize="11" TextColor="#8E24AA" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="3" HorizontalOptions="End">
+                                        <Label Text="{Binding Calories, StringFormat='{0:0}'}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#2E7D32" />
+                                        <Label Text="{helpers:Translate Unit_Kcal}"
+                                               FontSize="11"
+                                               TextColor="Gray"
+                                               VerticalOptions="End" />
+                                    </HorizontalStackLayout>
+                                    <Label FontSize="11" TextColor="Gray" HorizontalTextAlignment="End">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding DefaultServingSize, StringFormat='{0:0}'}" />
+                                                <Span Text=" " />
+                                                <Span Text="{Binding ServingUnit}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <CollectionView IsVisible="{Binding IsMyFoodsMode}"
+                            ItemsSource="{Binding SearchResults}"
+                            Margin="16,0,16,12">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FoodItemDisplay">
+                        <Border StrokeShape="RoundRectangle 14"
+                                Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                                StrokeThickness="1"
+                                BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                                Padding="14,10">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding DisplayName}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation" />
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding Calories, StringFormat='{0:0} kcal'}" FontSize="12" FontAttributes="Bold" TextColor="#2E7D32" />
+                                        <Label Text="{Binding Protein, StringFormat='P:{0:0.#}'}" FontSize="11" TextColor="#1976D2" />
+                                        <Label Text="{Binding Carbs, StringFormat='C:{0:0.#}'}" FontSize="11" TextColor="#F57C00" />
+                                        <Label Text="{Binding Fats, StringFormat='F:{0:0.#}'}" FontSize="11" TextColor="#8E24AA" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Button Text="✏️"
+                                            Clicked="OnEditFoodClicked"
+                                            BackgroundColor="Transparent"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            Padding="0" />
+                                    <Button Text="✕"
+                                            Clicked="OnDeleteFoodClicked"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#D32F2F"
+                                            WidthRequest="36"
+                                            HeightRequest="36"
+                                            Padding="0" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <ScrollView Grid.Row="1"
+                    Grid.RowSpan="3"
+                    IsVisible="{Binding IsCreateFormVisible}"
+                    BackgroundColor="{AppThemeBinding Light=#EEF2F7, Dark=#0D1117}">
+            <Border Margin="16,4,16,24"
+                    StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#E6FFFFFF, Dark=#E6161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding FormTitle}"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{helpers:Translate AddFood_NameAr}" FontSize="12" TextColor="Gray" />
+                        <Entry Text="{Binding NewFoodNameAr}"
+                               Placeholder="{helpers:Translate AddFood_NameAr}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{helpers:Translate AddFood_NameEn}" FontSize="12" TextColor="Gray" />
+                        <Entry Text="{Binding NewFoodNameEn}"
+                               Placeholder="{helpers:Translate AddFood_NameEn}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{helpers:Translate AddFood_ServingSize}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding NewFoodServingSizeText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Calories}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding NewFoodCaloriesText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Protein}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding NewFoodProteinText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Carbs}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding NewFoodCarbsText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Fat}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding NewFoodFatsText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                        <Button Grid.Column="0"
+                                Text="{helpers:Translate Common_Cancel}"
+                                Command="{Binding CancelFormCommand}"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                CornerRadius="10" />
+
+                        <Button Grid.Column="1"
+                                Text="{Binding FormSubmitText}"
+                                Command="{Binding CreateCustomFoodCommand}"
+                                BackgroundColor="#2E7D32"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
 
     </Grid>
-
 </ContentPage>

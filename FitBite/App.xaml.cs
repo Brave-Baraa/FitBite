@@ -1,19 +1,40 @@
 ﻿using FitBite.Services;
+using FitBite.Views;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FitBite
 {
     public partial class App : Application
     {
-        public App(DatabaseService databaseService)
+        public const string OnboardingCompletedKey = "fitbite_onboarding_completed";
+
+        private readonly IServiceProvider _services;
+
+        public App(IServiceProvider services, ThemeService themeService)
         {
             InitializeComponent();
-
-            Task.Run(async () => await databaseService.InitAsync());
+            themeService.ApplySavedTheme();
+            _services = services;
         }
 
-        protected override Window CreateWindow(IActivationState activationState)
+        protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            var isCompleted = Preferences.Default.Get(OnboardingCompletedKey, false);
+            Page startPage = isCompleted
+                ? _services.GetRequiredService<AppShell>()
+                : _services.GetRequiredService<OnboardingPage>();
+
+            return new Window(startPage);
+        }
+
+        public void CompleteOnboarding()
+        {
+            Preferences.Default.Set(OnboardingCompletedKey, true);
+
+            if (Windows.Count > 0)
+            {
+                Windows[0].Page = _services.GetRequiredService<AppShell>();
+            }
         }
     }
 }

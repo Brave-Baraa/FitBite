@@ -1,38 +1,1306 @@
 [
   {
-    "NameAr": "صدور دجاج",
-    "NameEn": "Raw Chicken Breast",
-    "Calories": 120.0,
+    "NameAr": "صدور دجاج نيئة",
+    "NameEn": "Chicken Breast (Raw)",
+    "Calories": 120,
     "Protein": 22.5,
-    "Carbs": 0.0,
-    "Fats": 2.6,
-    "IsCustomMeal": false
+    "Carbs": 0,
+    "Fats": 2.6
   },
   {
-    "NameAr": "أرز أبيض",
-    "NameEn": "Raw White Rice",
-    "Calories": 360.0,
-    "Protein": 6.6,
-    "Carbs": 79.0,
-    "Fats": 0.5,
-    "IsCustomMeal": false
+    "NameAr": "صدور دجاج مشوية",
+    "NameEn": "Grilled Chicken Breast",
+    "Calories": 165,
+    "Protein": 31,
+    "Carbs": 0,
+    "Fats": 3.6
+  },
+  {
+    "NameAr": "صدور دجاج مسلوقة",
+    "NameEn": "Boiled Chicken Breast",
+    "Calories": 151,
+    "Protein": 29,
+    "Carbs": 0,
+    "Fats": 3.2
+  },
+  {
+    "NameAr": "أوراك دجاج مخلية مشوية",
+    "NameEn": "Grilled Chicken Thigh (Skinless)",
+    "Calories": 179,
+    "Protein": 24.8,
+    "Carbs": 0,
+    "Fats": 8.2
+  },
+  {
+    "NameAr": "أوراك دجاج بالجلد مشوية",
+    "NameEn": "Roasted Chicken Thigh (With Skin)",
+    "Calories": 232,
+    "Protein": 24,
+    "Carbs": 0,
+    "Fats": 14.5
+  },
+  {
+    "NameAr": "كبدة دجاج مطبوخة",
+    "NameEn": "Cooked Chicken Liver",
+    "Calories": 167,
+    "Protein": 24.5,
+    "Carbs": 0.9,
+    "Fats": 6.5
+  },
+  {
+    "NameAr": "قوانص دجاج مطبوخة",
+    "NameEn": "Cooked Chicken Gizzards",
+    "Calories": 154,
+    "Protein": 30.4,
+    "Carbs": 0,
+    "Fats": 2.7
+  },
+  {
+    "NameAr": "شاورما دجاج",
+    "NameEn": "Chicken Shawarma",
+    "Calories": 195,
+    "Protein": 24,
+    "Carbs": 4,
+    "Fats": 9
+  },
+  {
+    "NameAr": "صدور ديك رومي مشوية",
+    "NameEn": "Grilled Turkey Breast",
+    "Calories": 135,
+    "Protein": 30,
+    "Carbs": 0,
+    "Fats": 1
+  },
+  {
+    "NameAr": "لحم بط مشوي بدون جلد",
+    "NameEn": "Roasted Duck (Skinless)",
+    "Calories": 201,
+    "Protein": 23.5,
+    "Carbs": 0,
+    "Fats": 11.2
+  },
+  {
+    "NameAr": "حمام مشوي بدون أرز",
+    "NameEn": "Grilled Pigeon (Meat Only)",
+    "Calories": 180,
+    "Protein": 24,
+    "Carbs": 0,
+    "Fats": 8.5
   },
   {
     "NameAr": "بيض مسلوق",
-    "NameEn": "Boiled Whole Egg",
-    "Calories": 70.0,
-    "Protein": 6.0,
-    "Carbs": 0.5,
-    "Fats": 5.0,
-    "IsCustomMeal": false
+    "NameEn": "Boiled Egg",
+    "Calories": 155,
+    "Protein": 12.6,
+    "Carbs": 1.1,
+    "Fats": 10.6
   },
   {
-    "NameAr": "شوفان",
-    "NameEn": "Oats",
-    "Calories": 389.0,
+    "NameAr": "بيض مقلي (أومليت)",
+    "NameEn": "Fried Egg / Omelette",
+    "Calories": 196,
+    "Protein": 13.6,
+    "Carbs": 0.8,
+    "Fats": 15.3
+  },
+  {
+    "NameAr": "بياض بيض",
+    "NameEn": "Egg White",
+    "Calories": 52,
+    "Protein": 10.9,
+    "Carbs": 0.7,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "صفار بيض",
+    "NameEn": "Egg Yolk",
+    "Calories": 322,
+    "Protein": 15.9,
+    "Carbs": 3.6,
+    "Fats": 26.5
+  },
+  {
+    "NameAr": "لحم بقري قليل الدهن نيء",
+    "NameEn": "Lean Beef (Raw)",
+    "Calories": 143,
+    "Protein": 21.4,
+    "Carbs": 0,
+    "Fats": 5.9
+  },
+  {
+    "NameAr": "لحم بقري مسلوق قليل الدهن",
+    "NameEn": "Boiled Lean Beef",
+    "Calories": 215,
+    "Protein": 29,
+    "Carbs": 0,
+    "Fats": 10
+  },
+  {
+    "NameAr": "لحم بقري مشوي (ستيك)",
+    "NameEn": "Grilled Beef Steak",
+    "Calories": 230,
+    "Protein": 28,
+    "Carbs": 0,
+    "Fats": 12.5
+  },
+  {
+    "NameAr": "لحم مفروم قليل الدهن مطبوخ",
+    "NameEn": "Cooked Lean Ground Beef (10% Fat)",
+    "Calories": 217,
+    "Protein": 26.1,
+    "Carbs": 0,
+    "Fats": 11.8
+  },
+  {
+    "NameAr": "لحم مفروم متوسط الدهن مطبوخ",
+    "NameEn": "Cooked Ground Beef (20% Fat)",
+    "Calories": 254,
+    "Protein": 25.5,
+    "Carbs": 0,
+    "Fats": 16.5
+  },
+  {
+    "NameAr": "كفتة لحم مشوية",
+    "NameEn": "Grilled Beef Kofta",
+    "Calories": 240,
+    "Protein": 21,
+    "Carbs": 4,
+    "Fats": 15.5
+  },
+  {
+    "NameAr": "كبدة بقري بلدي مطبوخة",
+    "NameEn": "Cooked Beef Liver",
+    "Calories": 175,
+    "Protein": 26.5,
+    "Carbs": 5.1,
+    "Fats": 4.7
+  },
+  {
+    "NameAr": "لحم ضاني مشوي",
+    "NameEn": "Grilled Lamb Meat",
+    "Calories": 258,
+    "Protein": 25.6,
+    "Carbs": 0,
+    "Fats": 16.5
+  },
+  {
+    "NameAr": "لحم بتلو مشوي",
+    "NameEn": "Grilled Veal",
+    "Calories": 196,
+    "Protein": 30,
+    "Carbs": 0,
+    "Fats": 7.5
+  },
+  {
+    "NameAr": "برجر لحم بيتي مشوي",
+    "NameEn": "Homemade Grilled Beef Burger",
+    "Calories": 245,
+    "Protein": 23,
+    "Carbs": 3,
+    "Fats": 15.5
+  },
+  {
+    "NameAr": "سجق بلدي مطبوخ",
+    "NameEn": "Cooked Egyptian Sausage",
+    "Calories": 305,
+    "Protein": 17,
+    "Carbs": 3,
+    "Fats": 25
+  },
+  {
+    "NameAr": "بسطرمة",
+    "NameEn": "Beef Pastrami",
+    "Calories": 147,
+    "Protein": 22,
+    "Carbs": 0.5,
+    "Fats": 6
+  },
+  {
+    "NameAr": "لانشون لحم بقري",
+    "NameEn": "Beef Luncheon Meat",
+    "Calories": 245,
+    "Protein": 13,
+    "Carbs": 6,
+    "Fats": 19
+  },
+  {
+    "NameAr": "شاورما لحم",
+    "NameEn": "Beef Shawarma",
+    "Calories": 245,
+    "Protein": 22,
+    "Carbs": 4,
+    "Fats": 15.5
+  },
+  {
+    "NameAr": "سمك بلطي مشوي",
+    "NameEn": "Grilled Tilapia",
+    "Calories": 128,
+    "Protein": 26.2,
+    "Carbs": 0,
+    "Fats": 2.7
+  },
+  {
+    "NameAr": "سمك بلطي مقلي",
+    "NameEn": "Fried Tilapia",
+    "Calories": 210,
+    "Protein": 23,
+    "Carbs": 6,
+    "Fats": 10.5
+  },
+  {
+    "NameAr": "سمك بوري مشوي",
+    "NameEn": "Grilled Mullet Fish",
+    "Calories": 150,
+    "Protein": 24.8,
+    "Carbs": 0,
+    "Fats": 5
+  },
+  {
+    "NameAr": "سمك ماكريل مشوي",
+    "NameEn": "Grilled Mackerel",
+    "Calories": 230,
+    "Protein": 23.8,
+    "Carbs": 0,
+    "Fats": 15
+  },
+  {
+    "NameAr": "سمك سلمون مشوي",
+    "NameEn": "Grilled Salmon",
+    "Calories": 206,
+    "Protein": 22.1,
+    "Carbs": 0,
+    "Fats": 12.4
+  },
+  {
+    "NameAr": "سمك فيليه مشوي",
+    "NameEn": "Grilled White Fish Fillet",
+    "Calories": 115,
+    "Protein": 23.5,
+    "Carbs": 0,
+    "Fats": 2
+  },
+  {
+    "NameAr": "تونة مصفاة في الماء",
+    "NameEn": "Canned Tuna in Water (Drained)",
+    "Calories": 116,
+    "Protein": 25.5,
+    "Carbs": 0,
+    "Fats": 0.8
+  },
+  {
+    "NameAr": "تونة مصفاة من الزيت",
+    "NameEn": "Canned Tuna in Oil (Drained)",
+    "Calories": 186,
+    "Protein": 26.5,
+    "Carbs": 0,
+    "Fats": 8.2
+  },
+  {
+    "NameAr": "سردين معلب مصفى",
+    "NameEn": "Canned Sardines (Drained)",
+    "Calories": 208,
+    "Protein": 24.6,
+    "Carbs": 0,
+    "Fats": 11.5
+  },
+  {
+    "NameAr": "جمبري مسلوق أو مشوي",
+    "NameEn": "Boiled / Grilled Shrimp",
+    "Calories": 99,
+    "Protein": 24,
+    "Carbs": 0.2,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "كاليماري مشوي",
+    "NameEn": "Grilled Calamari / Squid",
+    "Calories": 105,
+    "Protein": 18,
+    "Carbs": 3.5,
+    "Fats": 1.8
+  },
+  {
+    "NameAr": "جبنة قريش",
+    "NameEn": "Cottage Cheese (Quraish)",
+    "Calories": 98,
+    "Protein": 11.1,
+    "Carbs": 3.4,
+    "Fats": 4.3
+  },
+  {
+    "NameAr": "زبادي يوناني سادة",
+    "NameEn": "Plain Greek Yogurt",
+    "Calories": 73,
+    "Protein": 9.9,
+    "Carbs": 3.9,
+    "Fats": 1.9
+  },
+  {
+    "NameAr": "زبادي يوناني خالي الدسم",
+    "NameEn": "Non-Fat Greek Yogurt",
+    "Calories": 59,
+    "Protein": 10.2,
+    "Carbs": 3.6,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "زبادي بلدي كامل الدسم",
+    "NameEn": "Whole Milk Yogurt",
+    "Calories": 63,
+    "Protein": 3.5,
+    "Carbs": 4.7,
+    "Fats": 3.3
+  },
+  {
+    "NameAr": "زبادي لايت",
+    "NameEn": "Low-Fat Yogurt",
+    "Calories": 48,
+    "Protein": 4.2,
+    "Carbs": 5.2,
+    "Fats": 1.2
+  },
+  {
+    "NameAr": "حليب كامل الدسم",
+    "NameEn": "Whole Milk",
+    "Calories": 61,
+    "Protein": 3.2,
+    "Carbs": 4.8,
+    "Fats": 3.3
+  },
+  {
+    "NameAr": "حليب خالي الدسم",
+    "NameEn": "Skimmed Milk",
+    "Calories": 34,
+    "Protein": 3.4,
+    "Carbs": 5,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "لبن رايب",
+    "NameEn": "Rayeb Milk / Buttermilk",
+    "Calories": 55,
+    "Protein": 3.3,
+    "Carbs": 4.5,
+    "Fats": 2.6
+  },
+  {
+    "NameAr": "جبنة بيضاء فيتا",
+    "NameEn": "Feta White Cheese",
+    "Calories": 264,
+    "Protein": 14.2,
+    "Carbs": 4.1,
+    "Fats": 21.3
+  },
+  {
+    "NameAr": "جبنة بيضاء لايت",
+    "NameEn": "Low-Fat White Cheese",
+    "Calories": 155,
+    "Protein": 16,
+    "Carbs": 4.5,
+    "Fats": 8
+  },
+  {
+    "NameAr": "جبنة اسطنبولي",
+    "NameEn": "Istanbuli Cheese",
+    "Calories": 280,
+    "Protein": 15,
+    "Carbs": 3,
+    "Fats": 23
+  },
+  {
+    "NameAr": "جبنة رومي",
+    "NameEn": "Roumy Cheese",
+    "Calories": 385,
+    "Protein": 25,
+    "Carbs": 1.5,
+    "Fats": 31
+  },
+  {
+    "NameAr": "جبنة شيدر",
+    "NameEn": "Cheddar Cheese",
+    "Calories": 403,
+    "Protein": 24.9,
+    "Carbs": 1.3,
+    "Fats": 33.1
+  },
+  {
+    "NameAr": "جبنة موتزاريلا",
+    "NameEn": "Mozzarella Cheese",
+    "Calories": 280,
+    "Protein": 27.5,
+    "Carbs": 3.1,
+    "Fats": 17.1
+  },
+  {
+    "NameAr": "جبنة كريمي / مثلثات",
+    "NameEn": "Cream / Triangle Cheese",
+    "Calories": 275,
+    "Protein": 8.5,
+    "Carbs": 5.5,
+    "Fats": 24.5
+  },
+  {
+    "NameAr": "زبدة طبيعية",
+    "NameEn": "Natural Butter",
+    "Calories": 717,
+    "Protein": 0.9,
+    "Carbs": 0.1,
+    "Fats": 81.1
+  },
+  {
+    "NameAr": "سمنة بلدي",
+    "NameEn": "Clarified Butter (Ghee)",
+    "Calories": 900,
+    "Protein": 0,
+    "Carbs": 0,
+    "Fats": 100
+  },
+  {
+    "NameAr": "واي بروتين (بودرة)",
+    "NameEn": "Whey Protein Powder",
+    "Calories": 390,
+    "Protein": 78,
+    "Carbs": 7,
+    "Fats": 5.5
+  },
+  {
+    "NameAr": "عيش بلدي (تموين)",
+    "NameEn": "Egyptian Baladi Bread",
+    "Calories": 248,
+    "Protein": 8.8,
+    "Carbs": 49.5,
+    "Fats": 1.5
+  },
+  {
+    "NameAr": "عيش شامي أبيض",
+    "NameEn": "White Pita / Shami Bread",
+    "Calories": 275,
+    "Protein": 9.1,
+    "Carbs": 55.7,
+    "Fats": 1.2
+  },
+  {
+    "NameAr": "عيش فينو",
+    "NameEn": "Fino Bread Roll",
+    "Calories": 285,
+    "Protein": 8.5,
+    "Carbs": 54,
+    "Fats": 3.8
+  },
+  {
+    "NameAr": "توست أبيض",
+    "NameEn": "White Toast Bread",
+    "Calories": 265,
+    "Protein": 9,
+    "Carbs": 49,
+    "Fats": 3.2
+  },
+  {
+    "NameAr": "توست أسمر (قمح كامل)",
+    "NameEn": "Whole Wheat Toast",
+    "Calories": 247,
+    "Protein": 12.5,
+    "Carbs": 41.3,
+    "Fats": 3.4
+  },
+  {
+    "NameAr": "خبز تورتيلا",
+    "NameEn": "Tortilla Wrap",
+    "Calories": 305,
+    "Protein": 8.2,
+    "Carbs": 50,
+    "Fats": 7.5
+  },
+  {
+    "NameAr": "أرز أبيض نيء",
+    "NameEn": "White Rice (Uncooked)",
+    "Calories": 365,
+    "Protein": 7.1,
+    "Carbs": 80,
+    "Fats": 0.7
+  },
+  {
+    "NameAr": "أرز أبيض مطبوخ",
+    "NameEn": "Cooked White Rice",
+    "Calories": 130,
+    "Protein": 2.7,
+    "Carbs": 28.2,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "أرز بسمتي مطبوخ",
+    "NameEn": "Cooked Basmati Rice",
+    "Calories": 121,
+    "Protein": 3.5,
+    "Carbs": 25.2,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "أرز بني مطبوخ",
+    "NameEn": "Cooked Brown Rice",
+    "Calories": 112,
+    "Protein": 2.6,
+    "Carbs": 23.5,
+    "Fats": 0.9
+  },
+  {
+    "NameAr": "أرز بالشعرية مطبوخ",
+    "NameEn": "Egyptian Rice with Vermicelli",
+    "Calories": 155,
+    "Protein": 3.2,
+    "Carbs": 28.5,
+    "Fats": 3
+  },
+  {
+    "NameAr": "أرز حبة وحبة مطبوخ",
+    "NameEn": "Egyptian Browned-and-White Rice",
+    "Calories": 158,
+    "Protein": 3.1,
+    "Carbs": 28,
+    "Fats": 3.5
+  },
+  {
+    "NameAr": "مكرونة نيئة",
+    "NameEn": "Dry Pasta (Uncooked)",
+    "Calories": 371,
+    "Protein": 13,
+    "Carbs": 74.7,
+    "Fats": 1.5
+  },
+  {
+    "NameAr": "مكرونة مسلوقة سادة",
+    "NameEn": "Boiled Plain Pasta",
+    "Calories": 131,
+    "Protein": 5,
+    "Carbs": 25,
+    "Fats": 1.1
+  },
+  {
+    "NameAr": "مكرونة بالصلصة الحمراء",
+    "NameEn": "Pasta with Tomato Sauce",
+    "Calories": 148,
+    "Protein": 4.8,
+    "Carbs": 26.5,
+    "Fats": 2.6
+  },
+  {
+    "NameAr": "مكرونة بالصوص الأبيض",
+    "NameEn": "Pasta with White Sauce",
+    "Calories": 198,
+    "Protein": 6.2,
+    "Carbs": 24,
+    "Fats": 8.5
+  },
+  {
+    "NameAr": "شوفان جاف",
+    "NameEn": "Rolled Oats (Dry)",
+    "Calories": 389,
     "Protein": 16.9,
     "Carbs": 66.3,
-    "Fats": 6.9,
-    "IsCustomMeal": false
+    "Fats": 6.9
+  },
+  {
+    "NameAr": "شوفان مطبوخ بالماء",
+    "NameEn": "Cooked Oatmeal (Water)",
+    "Calories": 71,
+    "Protein": 2.5,
+    "Carbs": 12,
+    "Fats": 1.5
+  },
+  {
+    "NameAr": "بطاطس نيئة",
+    "NameEn": "Raw Potato",
+    "Calories": 77,
+    "Protein": 2,
+    "Carbs": 17.5,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "بطاطس مسلوقة",
+    "NameEn": "Boiled Potato",
+    "Calories": 87,
+    "Protein": 1.9,
+    "Carbs": 20.1,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "بطاطس مشوية في الفرن",
+    "NameEn": "Baked Potato",
+    "Calories": 93,
+    "Protein": 2.5,
+    "Carbs": 21.2,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "بطاطس محمرة",
+    "NameEn": "French Fries",
+    "Calories": 312,
+    "Protein": 3.4,
+    "Carbs": 41.4,
+    "Fats": 14.7
+  },
+  {
+    "NameAr": "بطاطا حلوة مشوية",
+    "NameEn": "Baked Sweet Potato",
+    "Calories": 90,
+    "Protein": 2,
+    "Carbs": 20.7,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "فريك مطبوخ",
+    "NameEn": "Cooked Freekeh",
+    "Calories": 141,
+    "Protein": 5,
+    "Carbs": 28,
+    "Fats": 1
+  },
+  {
+    "NameAr": "كسكسي مطبوخ",
+    "NameEn": "Cooked Couscous",
+    "Calories": 112,
+    "Protein": 3.8,
+    "Carbs": 23.2,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "كورن فليكس",
+    "NameEn": "Corn Flakes",
+    "Calories": 357,
+    "Protein": 7.5,
+    "Carbs": 84,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "فول مدمس سادة",
+    "NameEn": "Plain Fava Beans (Foul)",
+    "Calories": 110,
+    "Protein": 7.6,
+    "Carbs": 19.7,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "طعمية (فلافل مقلية)",
+    "NameEn": "Fried Falafel (Taameya)",
+    "Calories": 333,
+    "Protein": 13.3,
+    "Carbs": 31.8,
+    "Fats": 17.8
+  },
+  {
+    "NameAr": "عدس أصفر مطبوخ (شوربة)",
+    "NameEn": "Cooked Yellow Lentils",
+    "Calories": 115,
+    "Protein": 8.5,
+    "Carbs": 19.5,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "عدس بجبة مطبوخ",
+    "NameEn": "Cooked Brown Lentils",
+    "Calories": 116,
+    "Protein": 9,
+    "Carbs": 20.1,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "حمص مسلوق",
+    "NameEn": "Boiled Chickpeas",
+    "Calories": 164,
+    "Protein": 8.9,
+    "Carbs": 27.4,
+    "Fats": 2.6
+  },
+  {
+    "NameAr": "فاصوليا بيضاء مطبوخة",
+    "NameEn": "Cooked White Beans",
+    "Calories": 139,
+    "Protein": 9.7,
+    "Carbs": 25.1,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "فاصوليا حمراء مطبوخة",
+    "NameEn": "Cooked Red Kidney Beans",
+    "Calories": 127,
+    "Protein": 8.7,
+    "Carbs": 22.8,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "لوبيا مطبوخة",
+    "NameEn": "Cooked Black-Eyed Peas",
+    "Calories": 116,
+    "Protein": 7.7,
+    "Carbs": 20.8,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "ترمس مسلوق",
+    "NameEn": "Boiled Lupini Beans",
+    "Calories": 119,
+    "Protein": 15.6,
+    "Carbs": 9.9,
+    "Fats": 2.9
+  },
+  {
+    "NameAr": "كشري مصري",
+    "NameEn": "Egyptian Koshary",
+    "Calories": 165,
+    "Protein": 5.8,
+    "Carbs": 29.5,
+    "Fats": 2.8
+  },
+  {
+    "NameAr": "ملوخية مطبوخة",
+    "NameEn": "Cooked Molokhia",
+    "Calories": 58,
+    "Protein": 3.8,
+    "Carbs": 5.5,
+    "Fats": 2.5
+  },
+  {
+    "NameAr": "محشي ورق عنب",
+    "NameEn": "Stuffed Grape Leaves (Mahshi)",
+    "Calories": 155,
+    "Protein": 3.4,
+    "Carbs": 24.5,
+    "Fats": 4.8
+  },
+  {
+    "NameAr": "محشي كرنب",
+    "NameEn": "Stuffed Cabbage (Mahshi)",
+    "Calories": 138,
+    "Protein": 3,
+    "Carbs": 22.5,
+    "Fats": 4
+  },
+  {
+    "NameAr": "محشي كوسة",
+    "NameEn": "Stuffed Zucchini (Mahshi)",
+    "Calories": 125,
+    "Protein": 2.8,
+    "Carbs": 20,
+    "Fats": 3.8
+  },
+  {
+    "NameAr": "بابا غنوج",
+    "NameEn": "Baba Ghanoush",
+    "Calories": 142,
+    "Protein": 3.5,
+    "Carbs": 10.5,
+    "Fats": 9.8
+  },
+  {
+    "NameAr": "حمص بالطحينة",
+    "NameEn": "Hummus Dip",
+    "Calories": 166,
+    "Protein": 7.9,
+    "Carbs": 14.3,
+    "Fats": 9.6
+  },
+  {
+    "NameAr": "طحينة خام",
+    "NameEn": "Raw Tahini (Sesame Paste)",
+    "Calories": 595,
+    "Protein": 17,
+    "Carbs": 21.2,
+    "Fats": 53.8
+  },
+  {
+    "NameAr": "طماطم",
+    "NameEn": "Tomato",
+    "Calories": 18,
+    "Protein": 0.9,
+    "Carbs": 3.9,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "خيار",
+    "NameEn": "Cucumber",
+    "Calories": 15,
+    "Protein": 0.7,
+    "Carbs": 3.6,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "خس",
+    "NameEn": "Lettuce",
+    "Calories": 15,
+    "Protein": 1.4,
+    "Carbs": 2.9,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "جرجير",
+    "NameEn": "Arugula (Rocca)",
+    "Calories": 25,
+    "Protein": 2.6,
+    "Carbs": 3.7,
+    "Fats": 0.7
+  },
+  {
+    "NameAr": "بصل",
+    "NameEn": "Onion",
+    "Calories": 40,
+    "Protein": 1.1,
+    "Carbs": 9.3,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "ثوم",
+    "NameEn": "Garlic",
+    "Calories": 149,
+    "Protein": 6.4,
+    "Carbs": 33.1,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "فلفل أخضر رومي",
+    "NameEn": "Green Bell Pepper",
+    "Calories": 20,
+    "Protein": 0.9,
+    "Carbs": 4.6,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "فلفل ألوان (أحمر/أصفر)",
+    "NameEn": "Red / Yellow Bell Pepper",
+    "Calories": 31,
+    "Protein": 1,
+    "Carbs": 6,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "جزر",
+    "NameEn": "Carrot",
+    "Calories": 41,
+    "Protein": 0.9,
+    "Carbs": 9.6,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "كوسة",
+    "NameEn": "Zucchini",
+    "Calories": 17,
+    "Protein": 1.2,
+    "Carbs": 3.1,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "باذنجان نيء",
+    "NameEn": "Raw Eggplant",
+    "Calories": 25,
+    "Protein": 1,
+    "Carbs": 5.9,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "بروكلي",
+    "NameEn": "Broccoli",
+    "Calories": 34,
+    "Protein": 2.8,
+    "Carbs": 6.6,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "قرنبيط",
+    "NameEn": "Cauliflower",
+    "Calories": 25,
+    "Protein": 1.9,
+    "Carbs": 5,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "سبانخ",
+    "NameEn": "Spinach",
+    "Calories": 23,
+    "Protein": 2.9,
+    "Carbs": 3.6,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "فاصوليا خضراء",
+    "NameEn": "Green Beans",
+    "Calories": 31,
+    "Protein": 1.8,
+    "Carbs": 7,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "بامية",
+    "NameEn": "Okra",
+    "Calories": 33,
+    "Protein": 1.9,
+    "Carbs": 7.5,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "بسلة خضراء",
+    "NameEn": "Green Peas",
+    "Calories": 81,
+    "Protein": 5.4,
+    "Carbs": 14.5,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "مشروم (فطر)",
+    "NameEn": "Mushrooms",
+    "Calories": 22,
+    "Protein": 3.1,
+    "Carbs": 3.3,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "ذرة حلوة مسلوقة",
+    "NameEn": "Sweet Corn",
+    "Calories": 86,
+    "Protein": 3.3,
+    "Carbs": 18.7,
+    "Fats": 1.4
+  },
+  {
+    "NameAr": "كرنب (ملفوف)",
+    "NameEn": "Cabbage",
+    "Calories": 25,
+    "Protein": 1.3,
+    "Carbs": 5.8,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "شوربة خضار سادة",
+    "NameEn": "Plain Vegetable Soup",
+    "Calories": 38,
+    "Protein": 1.5,
+    "Carbs": 6.8,
+    "Fats": 0.6
+  },
+  {
+    "NameAr": "تفاح",
+    "NameEn": "Apple",
+    "Calories": 52,
+    "Protein": 0.3,
+    "Carbs": 13.8,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "موز",
+    "NameEn": "Banana",
+    "Calories": 89,
+    "Protein": 1.1,
+    "Carbs": 22.8,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "برتقال",
+    "NameEn": "Orange",
+    "Calories": 47,
+    "Protein": 0.9,
+    "Carbs": 11.8,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "يوسفي",
+    "NameEn": "Tangerine",
+    "Calories": 53,
+    "Protein": 0.8,
+    "Carbs": 13.3,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "فراولة",
+    "NameEn": "Strawberry",
+    "Calories": 32,
+    "Protein": 0.7,
+    "Carbs": 7.7,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "بطيخ",
+    "NameEn": "Watermelon",
+    "Calories": 30,
+    "Protein": 0.6,
+    "Carbs": 7.6,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "كنتالوب (شمام)",
+    "NameEn": "Cantaloupe",
+    "Calories": 34,
+    "Protein": 0.8,
+    "Carbs": 8.2,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "مانجو",
+    "NameEn": "Mango",
+    "Calories": 60,
+    "Protein": 0.8,
+    "Carbs": 15,
+    "Fats": 0.4
+  },
+  {
+    "NameAr": "عنب",
+    "NameEn": "Grapes",
+    "Calories": 69,
+    "Protein": 0.7,
+    "Carbs": 18.1,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "تمر / بلح ناشف",
+    "NameEn": "Dates",
+    "Calories": 277,
+    "Protein": 1.8,
+    "Carbs": 75,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "بلح رطب طازج",
+    "NameEn": "Fresh Soft Dates",
+    "Calories": 142,
+    "Protein": 1.5,
+    "Carbs": 36,
+    "Fats": 0.2
+  },
+  {
+    "NameAr": "جوافة",
+    "NameEn": "Guava",
+    "Calories": 68,
+    "Protein": 2.6,
+    "Carbs": 14.3,
+    "Fats": 1
+  },
+  {
+    "NameAr": "رمان",
+    "NameEn": "Pomegranate",
+    "Calories": 83,
+    "Protein": 1.7,
+    "Carbs": 18.7,
+    "Fats": 1.2
+  },
+  {
+    "NameAr": "خوخ",
+    "NameEn": "Peach",
+    "Calories": 39,
+    "Protein": 0.9,
+    "Carbs": 9.5,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "كمثرى",
+    "NameEn": "Pear",
+    "Calories": 57,
+    "Protein": 0.4,
+    "Carbs": 15.2,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "كيوي",
+    "NameEn": "Kiwi",
+    "Calories": 61,
+    "Protein": 1.1,
+    "Carbs": 14.7,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "تين برشومي",
+    "NameEn": "Fresh Figs",
+    "Calories": 74,
+    "Protein": 0.8,
+    "Carbs": 19.2,
+    "Fats": 0.3
+  },
+  {
+    "NameAr": "أفوكادو",
+    "NameEn": "Avocado",
+    "Calories": 160,
+    "Protein": 2,
+    "Carbs": 8.5,
+    "Fats": 14.7
+  },
+  {
+    "NameAr": "زبيب",
+    "NameEn": "Raisins",
+    "Calories": 299,
+    "Protein": 3.1,
+    "Carbs": 79.2,
+    "Fats": 0.5
+  },
+  {
+    "NameAr": "لوز نيء",
+    "NameEn": "Raw Almonds",
+    "Calories": 579,
+    "Protein": 21.2,
+    "Carbs": 21.6,
+    "Fats": 49.9
+  },
+  {
+    "NameAr": "فول سوداني محمص",
+    "NameEn": "Roasted Peanuts",
+    "Calories": 585,
+    "Protein": 23.7,
+    "Carbs": 21.5,
+    "Fats": 49.7
+  },
+  {
+    "NameAr": "زبدة فول سوداني طبيعية",
+    "NameEn": "Natural Peanut Butter",
+    "Calories": 588,
+    "Protein": 25.1,
+    "Carbs": 20,
+    "Fats": 50.4
+  },
+  {
+    "NameAr": "عين جمل (جوز)",
+    "NameEn": "Walnuts",
+    "Calories": 654,
+    "Protein": 15.2,
+    "Carbs": 13.7,
+    "Fats": 65.2
+  },
+  {
+    "NameAr": "كاجو",
+    "NameEn": "Cashews",
+    "Calories": 553,
+    "Protein": 18.2,
+    "Carbs": 30.2,
+    "Fats": 43.9
+  },
+  {
+    "NameAr": "فستق",
+    "NameEn": "Pistachios",
+    "Calories": 562,
+    "Protein": 20.2,
+    "Carbs": 27.2,
+    "Fats": 45.3
+  },
+  {
+    "NameAr": "لب سوري (مقشر)",
+    "NameEn": "Sunflower Seeds (Shelled)",
+    "Calories": 584,
+    "Protein": 20.8,
+    "Carbs": 20,
+    "Fats": 51.5
+  },
+  {
+    "NameAr": "لب أبيض (مقشر)",
+    "NameEn": "Pumpkin Seeds (Shelled)",
+    "Calories": 559,
+    "Protein": 30.2,
+    "Carbs": 10.7,
+    "Fats": 49
+  },
+  {
+    "NameAr": "بذور الشيا",
+    "NameEn": "Chia Seeds",
+    "Calories": 486,
+    "Protein": 16.5,
+    "Carbs": 42.1,
+    "Fats": 30.7
+  },
+  {
+    "NameAr": "زيت زيتون",
+    "NameEn": "Olive Oil",
+    "Calories": 884,
+    "Protein": 0,
+    "Carbs": 0,
+    "Fats": 100
+  },
+  {
+    "NameAr": "زيت نباتي (ذرة / عباد شمس)",
+    "NameEn": "Vegetable Oil (Corn / Sunflower)",
+    "Calories": 884,
+    "Protein": 0,
+    "Carbs": 0,
+    "Fats": 100
+  },
+  {
+    "NameAr": "عسل أبيض",
+    "NameEn": "Honey",
+    "Calories": 304,
+    "Protein": 0.3,
+    "Carbs": 82.4,
+    "Fats": 0
+  },
+  {
+    "NameAr": "عسل أسود",
+    "NameEn": "Blackstrap Molasses",
+    "Calories": 290,
+    "Protein": 0,
+    "Carbs": 74.7,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "سكر أبيض",
+    "NameEn": "White Sugar",
+    "Calories": 387,
+    "Protein": 0,
+    "Carbs": 100,
+    "Fats": 0
+  },
+  {
+    "NameAr": "مربى فواكه",
+    "NameEn": "Fruit Jam",
+    "Calories": 278,
+    "Protein": 0.4,
+    "Carbs": 68.9,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "شوكولاتة داكنة 70%",
+    "NameEn": "Dark Chocolate 70%",
+    "Calories": 598,
+    "Protein": 7.8,
+    "Carbs": 45.9,
+    "Fats": 42.6
+  },
+  {
+    "NameAr": "شوكولاتة بالحليب",
+    "NameEn": "Milk Chocolate",
+    "Calories": 535,
+    "Protein": 7.7,
+    "Carbs": 59.4,
+    "Fats": 29.7
+  },
+  {
+    "NameAr": "فشار بدون زيت",
+    "NameEn": "Air-Popped Popcorn",
+    "Calories": 387,
+    "Protein": 12.9,
+    "Carbs": 77.8,
+    "Fats": 4.5
+  },
+  {
+    "NameAr": "رايس كيك سادة",
+    "NameEn": "Plain Rice Cakes",
+    "Calories": 387,
+    "Protein": 8.2,
+    "Carbs": 81.5,
+    "Fats": 2.8
+  },
+  {
+    "NameAr": "كاتشب",
+    "NameEn": "Ketchup",
+    "Calories": 112,
+    "Protein": 1.3,
+    "Carbs": 27.4,
+    "Fats": 0.1
+  },
+  {
+    "NameAr": "مايونيز",
+    "NameEn": "Mayonnaise",
+    "Calories": 680,
+    "Protein": 1,
+    "Carbs": 0.6,
+    "Fats": 75
+  },
+  {
+    "NameAr": "فطير مشلتت",
+    "NameEn": "Feteer Meshaltet",
+    "Calories": 415,
+    "Protein": 6.5,
+    "Carbs": 44,
+    "Fats": 23.5
   }
 ]

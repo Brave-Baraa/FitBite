@@ -1,262 +1,541 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:FitBite.Helpers"
+             xmlns:vm="clr-namespace:FitBite.ViewModels"
              x:Class="FitBite.Views.HomePage"
-             Title="الرئيسية"
-             BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}">
+             x:DataType="vm:HomePageViewModel"
+             Title="{helpers:Translate Nav_Home}"
+             BackgroundColor="{AppThemeBinding Light=#EEF2F7, Dark=#0D1117}">
 
-    <ScrollView>
-        <VerticalStackLayout Spacing="20" Padding="20">
+    <Grid RowDefinitions="Auto,*">
 
-            <!-- الهيدر -->
-            <VerticalStackLayout Spacing="4">
-                <Label Text="الملخص اليومي" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
-                <Label Text="استهلاك اليوم" FontSize="14" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" />
-            </VerticalStackLayout>
+        <Border Grid.Row="0"
+                IsVisible="{Binding HasPendingWarning}"
+                BackgroundColor="#D49400"
+                StrokeThickness="0"
+                Padding="12,10">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                <Label Grid.Column="0"
+                       Text="⚠️"
+                       FontSize="18"
+                       VerticalOptions="Center" />
 
-            <!-- كارت السعرات الحرارية -->
-            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="20">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="السعرات الحرارية" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#424242, Dark=#E0E0E0}"/>
+                <Label Grid.Column="1"
+                       Text="{Binding PendingWarningText}"
+                       TextColor="#FFFFFF"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       LineBreakMode="WordWrap"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenWarningDayCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
 
-                    <!-- شريط السعرات مربوط بـ CalorieProgress -->
-                    <ProgressBar Progress="{Binding CalorieProgress}" ProgressColor="#2196F3" HeightRequest="8" />
-
-                    <Grid ColumnDefinitions="*,*">
-                        <!-- ربط المستهلك والهدف -->
-                        <Label Grid.Column="0" Text="{Binding ConsumedCalories, StringFormat='المستهلك: {0}'}" TextColor="{AppThemeBinding Light=#616161, Dark=#A0A0A0}" FontSize="13" />
-                        <Label Grid.Column="1" Text="{Binding TargetCalories, StringFormat='الهدف: {0}'}" HorizontalOptions="End" TextColor="{AppThemeBinding Light=#616161, Dark=#A0A0A0}" FontSize="13" />
-                    </Grid>
-                </VerticalStackLayout>
-            </Frame>
-
-            <!-- كارت متتبع المياه (أزرق) -->
-            <Frame BackgroundColor="{AppThemeBinding Light=#EBF5FB, Dark=#0D2438}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#BBDEFB, Dark=#154360}" Padding="15">
-                <Grid ColumnDefinitions="Auto, *, Auto">
-                    <Label Grid.Column="0" Text="💧" FontSize="24" VerticalOptions="Center" Margin="0,0,15,0"/>
-                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label Text="المياه" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#2980B9, Dark=#5DADE2}"/>
-                        <!-- ربط أرقام المياه -->
-                        <Label FontSize="13" TextColor="{AppThemeBinding Light=#5D6D7E, Dark=#ABB2B9}">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="{Binding ConsumedWater}" />
-                                    <Span Text=" / " />
-                                    <Span Text="{Binding TargetWater}" />
-                                    <Span Text=" لتر" />
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                    </VerticalStackLayout>
-
-                    <!-- شريط المياه مربوط بـ WaterProgress -->
-                    <ProgressBar Grid.Column="2" Progress="{Binding WaterProgress}" ProgressColor="#3498DB" WidthRequest="90" HeightRequest="6" VerticalOptions="Center" />
-                </Grid>
-            </Frame>
-
-            <!-- كروت الماكروز -->
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-
-                <!-- بروتين (أحمر) -->
-                <Frame Grid.Column="0" BackgroundColor="{AppThemeBinding Light=#FDEDEC, Dark=#331E1C}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
-                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
-                        <Label Text="🥩" FontSize="20" HorizontalOptions="Center"/>
-                        <Label Text="بروتين" FontSize="13" TextColor="{AppThemeBinding Light=#757575, Dark=#EC7063}" HorizontalOptions="Center"/>
-                        <Label Text="{Binding ConsumedProtein, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#E74C3C, Dark=#F1948A}" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
-
-                <!-- كارب (قمحي/بني) -->
-                <Frame Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#F5EEE8, Dark=#2D241E}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
-                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
-                        <Label Text="🍚" FontSize="20" HorizontalOptions="Center"/>
-                        <Label Text="كارب" FontSize="13" TextColor="{AppThemeBinding Light=#8D6E63, Dark=#BCAAA4}" HorizontalOptions="Center"/>
-                        <Label Text="{Binding ConsumedCarbs, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#5D4037, Dark=#D7CCC8}" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
-
-                <!-- دهون (أصفر) -->
-                <Frame Grid.Column="2" BackgroundColor="{AppThemeBinding Light=#FEF9E7, Dark=#332D1A}" CornerRadius="12" Padding="15" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=Transparent}">
-                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
-                        <Label Text="🧈" FontSize="20" HorizontalOptions="Center"/>
-                        <Label Text="دهون" FontSize="13" TextColor="{AppThemeBinding Light=#757575, Dark=#F5B041}" HorizontalOptions="Center"/>
-                        <Label Text="{Binding ConsumedFats, StringFormat='{0}g'}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#F39C12, Dark=#F8C471}" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
+                <Button Grid.Column="2"
+                        Text="✕"
+                        Command="{Binding DismissWarningCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#FFFFFF"
+                        FontAttributes="Bold"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        Padding="0" />
             </Grid>
+        </Border>
 
-            <!-- منطقة الأداء -->
-            <VerticalStackLayout Spacing="15" Margin="0,15,0,20">
-                <Label Text="أداء الشهر" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="16">
 
-                <!-- مربع الاستريك -->
-                <Frame WidthRequest="90" HeightRequest="90" BackgroundColor="{AppThemeBinding Light=#FFF3E0, Dark=#3E2723}" CornerRadius="15" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Center" Padding="10">
-                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
-                        <Image Source="fire.gif" IsAnimationPlaying="True" WidthRequest="32" HeightRequest="32" HorizontalOptions="Center"/>
-                        <Label Text="5 أيام" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#E65100, Dark=#FFB300}" HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
+                <Border StrokeShape="RoundRectangle 18"
+                        Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                        Padding="14">
+                    <VerticalStackLayout Spacing="12">
 
-                <!-- تقويم أداء الشهر (التقويم هيتعمله Binding في خطوة متقدمة، حالياً سايبينه كشكل مبدئي) -->
-                <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="15">
-                    <VerticalStackLayout Spacing="15">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                            <Grid Grid.Column="0" WidthRequest="44" HeightRequest="44" VerticalOptions="Center">
+                                <Image x:Name="StreakFireImage"
+                                       Source="streak_fire.png"
+                                       IsVisible="{Binding HasActiveStreak}"
+                                       Aspect="AspectFit"
+                                       AnchorX="0.5"
+                                       AnchorY="0.85" />
+                                <Image Source="streak_fire_gray.png"
+                                       IsVisible="{Binding IsStreakBroken}"
+                                       Aspect="AspectFit" />
+                            </Grid>
 
-                        <Grid ColumnDefinitions="*, Auto">
-                            <Label Grid.Column="0" Text="أكتوبر 2026" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" VerticalOptions="Center"/>
-                            <Frame Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1565C0}" Padding="8,4" CornerRadius="6" HasShadow="False" BorderColor="Transparent">
-                                <Label Text="الالتزام: 85%" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#1976D2, Dark=#BBDEFB}" />
-                            </Frame>
-                        </Grid>
-
-                        <Grid ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="8">
-
-                            <!-- رأس الجدول -->
-                            <Label Grid.Row="0" Grid.Column="0" Text="ح" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="1" Text="ن" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="2" Text="ث" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="3" Text="ر" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="4" Text="خ" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="5" Text="ج" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-                            <Label Grid.Row="0" Grid.Column="6" Text="س" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}"/>
-
-                            <!-- أسبوع 1 -->
-                            <Frame Grid.Row="1" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="1" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="2" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#FFC107" HasShadow="False">
-                                <Label Text="3" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#F44336" HasShadow="False">
-                                <Label Text="4" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="5" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="6" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="1" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="7" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-
-                            <!-- أسبوع 2 -->
-                            <Frame Grid.Row="2" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="8" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="9" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#F44336" HasShadow="False">
-                                <Label Text="10" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="11" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="#4CAF50" HasShadow="False">
-                                <Label Text="12" FontSize="15" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="13" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="2" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="14" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-
-                            <!-- باقي الأسابيع شفافة (أيام قادمة) -->
-                            <!-- أسبوع 3 -->
-                            <Frame Grid.Row="3" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="15" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="16" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="17" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="18" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="19" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="20" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="3" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="21" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-
-                            <!-- أسبوع 4 -->
-                            <Frame Grid.Row="4" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="22" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="23" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="24" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="3" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="25" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="4" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="26" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="5" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="27" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="4" Grid.Column="6" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="28" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-
-                            <!-- أسبوع 5 -->
-                            <Frame Grid.Row="5" Grid.Column="0" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="29" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="5" Grid.Column="1" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="30" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-                            <Frame Grid.Row="5" Grid.Column="2" HeightRequest="50" CornerRadius="8" Padding="0" BackgroundColor="Transparent" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#444444}">
-                                <Label Text="31" FontSize="15" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#616161}" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Frame>
-
-                        </Grid>
-
-                        <!-- دليل الألوان -->
-                        <FlexLayout Wrap="Wrap" JustifyContent="Center" AlignItems="Center" Margin="0,5,0,0">
-                            <HorizontalStackLayout Spacing="5" Margin="8,0">
-                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#4CAF50" VerticalOptions="Center"/>
-                                <Label Text="ملتزم" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="5" Margin="8,0">
-                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#FFC107" VerticalOptions="Center"/>
-                                <Label Text="نسيت أسجل" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="5" Margin="8,0">
-                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="4" Color="#F44336" VerticalOptions="Center"/>
-                                <Label Text="غير ملتزم" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                            <HorizontalStackLayout Spacing="5" Margin="8,0">
-                                <Border WidthRequest="12" HeightRequest="12" StrokeShape="RoundRectangle 4" BackgroundColor="Transparent" Stroke="{AppThemeBinding Light=#E0E0E0, Dark=#444444}" StrokeThickness="1" VerticalOptions="Center"/>
-                                <Label Text="أيام قادمة" FontSize="11" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                        </FlexLayout>
-
-                        <!-- كارت تفاصيل اليوم -->
-                        <Frame BackgroundColor="{AppThemeBinding Light=#FFEBEE, Dark=#3E2021}" CornerRadius="10" Padding="12" HasShadow="False" BorderColor="Transparent" Margin="0,5,0,0">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="تفاصيل يوم 4 أكتوبر:" FontSize="13" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#C62828, Dark=#EF9A9A}" />
-                                <Label Text="تجاوزت السعرات المسموحة اليوم. يرجى الالتزام غداً." FontSize="13" TextColor="{AppThemeBinding Light=#424242, Dark=#E0E0E0}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding StreakTitleText}"
+                                       FontSize="17"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding StreakSubtitleText}"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                       LineBreakMode="WordWrap" />
                             </VerticalStackLayout>
-                        </Frame>
 
+                            <Button Grid.Column="2"
+                                    Text="{helpers:Translate Home_Today}"
+                                    Clicked="OnGoToTodayClicked"
+                                    BackgroundColor="#1F0288D1"
+                                    TextColor="#0288D1"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    HeightRequest="34"
+                                    Padding="12,0"
+                                    CornerRadius="10" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              FlowDirection="LeftToRight"
+                              VerticalOptions="Center">
+                            <Button Grid.Column="0"
+                                    Text="◀"
+                                    Clicked="OnPreviousMonthClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light=#222222, Dark=#FFFFFF}"
+                                    WidthRequest="42"
+                                    HeightRequest="38"
+                                    Padding="0" />
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding DisplayedMonthTitle}"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+
+                            <Button Grid.Column="2"
+                                    Text="▶"
+                                    Clicked="OnNextMonthClicked"
+                                    IsEnabled="{Binding CanGoToNextMonth}"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light=#222222, Dark=#FFFFFF}"
+                                    WidthRequest="42"
+                                    HeightRequest="38"
+                                    Padding="0" />
+                        </Grid>
+
+                        <Grid x:Name="WeekdayHeaderGrid"
+                              ColumnDefinitions="*,*,*,*,*,*,*"
+                              ColumnSpacing="6" />
+
+                        <Grid x:Name="CalendarGrid"
+                              ColumnDefinitions="*,*,*,*,*,*,*"
+                              ColumnSpacing="6"
+                              RowSpacing="6" />
+
+                        <Border IsVisible="{Binding ShowReadOnlyNotice}"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="0"
+                                BackgroundColor="#26D49400"
+                                Padding="10,8">
+                            <Label Text="{helpers:Translate Calendar_ReadOnlyNotice}"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#8A5A00, Dark=#FFD54F}"
+                                   LineBreakMode="WordWrap" />
+                        </Border>
+
+                        <Border IsVisible="{Binding ShowCorrectedLateNotice}"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="0"
+                                BackgroundColor="#200288D1"
+                                Padding="10,8">
+                            <Label Text="{helpers:Translate Calendar_CorrectedLate}"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#01579B, Dark=#81D4FA}"
+                                   LineBreakMode="WordWrap" />
+                        </Border>
                     </VerticalStackLayout>
-                </Frame>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 18"
+                        Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{helpers:Translate Home_Calories}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding SelectedDate, StringFormat='{0:ddd, dd MMM yyyy}'}"
+                                       FontSize="12"
+                                       TextColor="Gray" />
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding ConsumedCalories, StringFormat='{0:0}'}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#2E7D32" />
+                                <Label Text="/" FontSize="16" TextColor="Gray" />
+                                <Label Text="{Binding TargetCalories, StringFormat='{0:0}'}"
+                                       FontSize="16"
+                                       TextColor="Gray" />
+                                <Label Text="{helpers:Translate Unit_Kcal}"
+                                       FontSize="12"
+                                       TextColor="Gray"
+                                       VerticalOptions="End" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <ProgressBar Progress="{Binding CaloriesProgress}"
+                                     ProgressColor="#2E7D32" />
+
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="End">
+                            <Label Text="{helpers:Translate Home_Remaining}" FontSize="13" TextColor="Gray" />
+                            <Label Text="{Binding RemainingCalories, StringFormat='{0:0}'}"
+                                   FontSize="13"
+                                   FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{helpers:Translate Home_Protein}" FontSize="12" TextColor="Gray" />
+                                <Label FontSize="13" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding ConsumedProtein, StringFormat='{0:0}'}" />
+                                            <Span Text=" / " />
+                                            <Span Text="{Binding TargetProtein, StringFormat='{0:0}'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <ProgressBar Progress="{Binding ProteinProgress}" ProgressColor="#1976D2" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{helpers:Translate Home_Carbs}" FontSize="12" TextColor="Gray" />
+                                <Label FontSize="13" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding ConsumedCarbs, StringFormat='{0:0}'}" />
+                                            <Span Text=" / " />
+                                            <Span Text="{Binding TargetCarbs, StringFormat='{0:0}'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <ProgressBar Progress="{Binding CarbsProgress}" ProgressColor="#F57C00" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                <Label Text="{helpers:Translate Home_Fat}" FontSize="12" TextColor="Gray" />
+                                <Label FontSize="13" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding ConsumedFats, StringFormat='{0:0}'}" />
+                                            <Span Text=" / " />
+                                            <Span Text="{Binding TargetFats, StringFormat='{0:0}'}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <ProgressBar Progress="{Binding FatsProgress}" ProgressColor="#8E24AA" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeShape="RoundRectangle 18"
+                        Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                        StrokeThickness="1"
+                        BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{helpers:Translate Home_Water}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+                            <HorizontalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding ConsumedWaterLiters, StringFormat='{0:0.##}'}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#0288D1" />
+                                <Label Text="/" FontSize="16" TextColor="Gray" />
+                                <Label Text="{Binding TargetWaterLiters, StringFormat='{0:0.##}'}"
+                                       FontSize="16"
+                                       TextColor="Gray" />
+                                <Label Text="{helpers:Translate Unit_Liter}"
+                                       FontSize="13"
+                                       TextColor="Gray"
+                                       VerticalOptions="End" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <ProgressBar Progress="{Binding WaterProgress}" ProgressColor="#0288D1" />
+
+                        <ScrollView Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Never"
+                                    IsEnabled="{Binding IsSelectedDateEditable}">
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding WaterPresets}" Spacing="8">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="helpers:WaterPreset">
+                                        <Border StrokeShape="RoundRectangle 14"
+                                                Stroke="#550288D1"
+                                                StrokeThickness="1"
+                                                BackgroundColor="{AppThemeBinding Light=#B3E1F5FE, Dark=#B3102A3A}"
+                                                Padding="10,8"
+                                                WidthRequest="105"
+                                                HeightRequest="96">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnWaterPresetTapped" />
+                                            </Border.GestureRecognizers>
+                                            <VerticalStackLayout Spacing="4" VerticalOptions="Center" HorizontalOptions="Center">
+                                                <Image Source="{Binding ImageName}"
+                                                       HeightRequest="28"
+                                                       WidthRequest="28"
+                                                       Aspect="AspectFit" />
+                                                <Label Text="{Binding VolumeText}"
+                                                       FontSize="13"
+                                                       FontAttributes="Bold"
+                                                       HorizontalTextAlignment="Center" />
+                                                <Label Text="{Binding DisplayLabel}"
+                                                       FontSize="11"
+                                                       TextColor="Gray"
+                                                       LineBreakMode="TailTruncation"
+                                                       HorizontalTextAlignment="Center" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="8"
+                              IsEnabled="{Binding IsSelectedDateEditable}">
+                            <Entry Grid.Column="0"
+                                   Text="{Binding CustomWaterAmountText}"
+                                   Placeholder="{helpers:Translate Water_CustomPlaceholder}"
+                                   Keyboard="Numeric" />
+
+                            <Button Grid.Column="1"
+                                    Text="{helpers:Translate Common_Add}"
+                                    Command="{Binding AddCustomWaterCommand}"
+                                    BackgroundColor="#0288D1"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Padding="16,0" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              VerticalOptions="Center"
+                              IsEnabled="{Binding IsSelectedDateEditable}">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                                <Label Text="{helpers:Translate Unit_Liter}" FontSize="13" VerticalOptions="Center" />
+                                <Switch IsToggled="{Binding IsWaterUnitMilliliters}" />
+                                <Label Text="{helpers:Translate Unit_Milliliter}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <Button Grid.Column="2"
+                                    Text="{Binding LastWaterUndoLabel}"
+                                    Command="{Binding UndoLastWaterCommand}"
+                                    IsEnabled="{Binding CanUndoWater}"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#D32F2F"
+                                    BorderColor="#D32F2F"
+                                    BorderWidth="1"
+                                    FontSize="12"
+                                    HeightRequest="34"
+                                    CornerRadius="10"
+                                    Padding="10,0" />
+                        </Grid>
+
+                        <Label Text="{Binding WaterErrorMessage}"
+                               FontSize="12"
+                               TextColor="#EF5350"
+                               IsVisible="True">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding WaterErrorMessage}" Value="">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Label Text="{helpers:Translate Water_Disclaimer}"
+                               FontSize="11"
+                               TextColor="Gray"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Label Text="{helpers:Translate Home_MealsTitle}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="{helpers:Translate Meal_AddSection}"
+                            Clicked="OnAddSectionClicked"
+                            IsVisible="{Binding IsSelectedDateEditable}"
+                            BackgroundColor="#2E7D32"
+                            TextColor="White"
+                            FontSize="12"
+                            HeightRequest="34"
+                            CornerRadius="10"
+                            Padding="12,0" />
+                </Grid>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding MealSections}" Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MealSectionGroup">
+                            <Border StrokeShape="RoundRectangle 16"
+                                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                                    StrokeThickness="1"
+                                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="10">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                                        <Label Grid.Column="0" Text="{Binding Icon}" FontSize="20" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding DisplayTitle}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
+
+                                        <HorizontalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="{Binding SectionCalories, StringFormat='{0:0}'}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#2E7D32" />
+                                            <Label Text="{helpers:Translate Unit_Kcal}" FontSize="11" TextColor="Gray" VerticalOptions="End" />
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Grid.Column="3" Spacing="2" VerticalOptions="Center">
+                                            <Button Text="+"
+                                                    Clicked="OnAddFoodToSectionClicked"
+                                                    BackgroundColor="#1F2E7D32"
+                                                    TextColor="#2E7D32"
+                                                    FontSize="16"
+                                                    FontAttributes="Bold"
+                                                    WidthRequest="34"
+                                                    HeightRequest="34"
+                                                    CornerRadius="8"
+                                                    Padding="0" />
+                                            <Button Text="✏️"
+                                                    IsVisible="{Binding CanEditOrDelete}"
+                                                    Clicked="OnRenameSectionClicked"
+                                                    BackgroundColor="Transparent"
+                                                    WidthRequest="32"
+                                                    HeightRequest="32"
+                                                    Padding="0" />
+                                            <Button Text="✕"
+                                                    IsVisible="{Binding CanEditOrDelete}"
+                                                    Clicked="OnDeleteSectionClicked"
+                                                    BackgroundColor="Transparent"
+                                                    TextColor="#D32F2F"
+                                                    WidthRequest="32"
+                                                    HeightRequest="32"
+                                                    Padding="0" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+
+                                    <HorizontalStackLayout Spacing="12" IsVisible="{Binding HasEntries}">
+                                        <Label FontSize="11" TextColor="#1976D2">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{helpers:Translate Home_Protein}" />
+                                                    <Span Text=": " />
+                                                    <Span Text="{Binding SectionProtein, StringFormat='{0:0}'}" FontAttributes="Bold" />
+                                                    <Span Text=" " />
+                                                    <Span Text="{helpers:Translate Unit_Gram}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label FontSize="11" TextColor="#F57C00">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{helpers:Translate Home_Carbs}" />
+                                                    <Span Text=": " />
+                                                    <Span Text="{Binding SectionCarbs, StringFormat='{0:0}'}" FontAttributes="Bold" />
+                                                    <Span Text=" " />
+                                                    <Span Text="{helpers:Translate Unit_Gram}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label FontSize="11" TextColor="#8E24AA">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{helpers:Translate Home_Fat}" />
+                                                    <Span Text=": " />
+                                                    <Span Text="{Binding SectionFats, StringFormat='{0:0}'}" FontAttributes="Bold" />
+                                                    <Span Text=" " />
+                                                    <Span Text="{helpers:Translate Unit_Gram}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </HorizontalStackLayout>
+
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          IsVisible="{Binding IsDefaultMeal}"
+                                          VerticalOptions="Center">
+                                        <Label Grid.Column="0"
+                                               Text="{helpers:Translate Meal_SkippedStatus}"
+                                               IsVisible="{Binding IsSkipped}"
+                                               FontSize="12"
+                                               FontAttributes="Italic"
+                                               TextColor="#2E7D32"
+                                               VerticalOptions="Center" />
+
+                                        <Button Grid.Column="1"
+                                                Text="{helpers:Translate Meal_DidNotEat}"
+                                                Clicked="OnToggleSkipMealClicked"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                                BorderWidth="1"
+                                                FontSize="11"
+                                                HeightRequest="30"
+                                                CornerRadius="8"
+                                                Padding="10,0" />
+                                    </Grid>
+
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Entries}" Spacing="6">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:MealEntryDisplay">
+                                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="0,4">
+                                                    <VerticalStackLayout Grid.Column="0">
+                                                        <Label Text="{Binding DisplayName}" FontSize="14" />
+                                                        <HorizontalStackLayout Spacing="4">
+                                                            <Label Text="{Binding ConsumedGrams, StringFormat='{0:0}'}"
+                                                                   FontSize="12"
+                                                                   TextColor="Gray" />
+                                                            <Label Text="{helpers:Translate Unit_Gram}"
+                                                                   FontSize="12"
+                                                                   TextColor="Gray" />
+                                                        </HorizontalStackLayout>
+                                                    </VerticalStackLayout>
+
+                                                    <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                                        <Label Text="{Binding TotalCalories, StringFormat='{0:0}'}"
+                                                               FontSize="13"
+                                                               FontAttributes="Bold" />
+                                                        <Label Text="{helpers:Translate Unit_Kcal}"
+                                                               FontSize="11"
+                                                               TextColor="Gray"
+                                                               VerticalOptions="End" />
+                                                    </HorizontalStackLayout>
+
+                                                    <Button Grid.Column="2"
+                                                            Text="✕"
+                                                            Clicked="OnDeleteMealEntryClicked"
+                                                            BackgroundColor="Transparent"
+                                                            TextColor="#D32F2F"
+                                                            WidthRequest="34"
+                                                            HeightRequest="34"
+                                                            Padding="0" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
-
-        </VerticalStackLayout>
-    </ScrollView>
-
+        </ScrollView>
+    </Grid>
 </ContentPage>

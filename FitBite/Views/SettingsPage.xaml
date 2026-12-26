@@ -1,106 +1,279 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:helpers="clr-namespace:FitBite.Helpers"
+             xmlns:vm="clr-namespace:FitBite.ViewModels"
              x:Class="FitBite.Views.SettingsPage"
-             Title="الإعدادات"
-             BackgroundColor="{AppThemeBinding Light=#F9F9F9, Dark=#121212}">
+             x:DataType="vm:SettingsPageViewModel"
+             Title="{helpers:Translate Nav_Settings}"
+             BackgroundColor="{AppThemeBinding Light=#EEF2F7, Dark=#0D1117}">
 
     <ScrollView>
-        <VerticalStackLayout Spacing="24" Padding="20">
+        <VerticalStackLayout Padding="16" Spacing="16">
 
-            <!-- الهيدر -->
-            <VerticalStackLayout Spacing="4" HorizontalOptions="Center" Margin="0,0,0,10">
-                <Label Text="⚙️ الإعدادات" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" HorizontalOptions="Center"/>
-                <Label Text="تخصيص تجربتك وأهدافك" FontSize="14" TextColor="{AppThemeBinding Light=#757575, Dark=#A0A0A0}" HorizontalOptions="Center"/>
-            </VerticalStackLayout>
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{helpers:Translate Settings_Profile}"
+                           FontSize="17"
+                           FontAttributes="Bold" />
 
-            <!-- قسم الأهداف (سعرات - ماكروز - مياه) -->
-            <Label Text="أهدافي" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" Margin="0,10,0,0"/>
-            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="15">
-                <VerticalStackLayout Spacing="15">
-
-                    <!-- السعرات -->
-                    <Grid ColumnDefinitions="*, Auto">
-                        <Label Grid.Column="0" Text="الهدف اليومي للسعرات" VerticalOptions="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Entry Grid.Column="1" Text="2000" Keyboard="Numeric" WidthRequest="80" HorizontalTextAlignment="Center" BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2C2C2C}" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}"/>
-                    </Grid>
-
-                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#EEEEEE, Dark=#333333}"/>
-
-                    <!-- الماكروز -->
-                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="12">
-
-                        <Label Grid.Row="0" Grid.Column="0" Text="البروتين (جرام)" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Entry Grid.Row="0" Grid.Column="1" Text="120" Keyboard="Numeric" WidthRequest="80" HorizontalTextAlignment="Center" BackgroundColor="{AppThemeBinding Light=#FDEDEC, Dark=#331E1C}" TextColor="{AppThemeBinding Light=#E74C3C, Dark=#F1948A}"/>
-
-                        <!-- الكارب (اتعدل للون القمحي/البني) -->
-                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center" Spacing="2">
-                            <Label Text="الكارب (جرام)" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                            <Label Text="يُحسب تلقائياً" FontSize="11" TextColor="{AppThemeBinding Light=#9E9E9E, Dark=#757575}"/>
-                        </VerticalStackLayout>
-                        <Entry Grid.Row="1" Grid.Column="1" Text="150" Keyboard="Numeric" WidthRequest="80" HorizontalTextAlignment="Center" BackgroundColor="{AppThemeBinding Light=#F5EEE8, Dark=#2D241E}" TextColor="{AppThemeBinding Light=#5D4037, Dark=#D7CCC8}"/>
-
-                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" VerticalOptions="Center" Spacing="2">
-                            <Label Text="الدهون (جرام)" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                            <Label Text="يُحسب تلقائياً" FontSize="11" TextColor="{AppThemeBinding Light=#9E9E9E, Dark=#757575}"/>
-                        </VerticalStackLayout>
-                        <Entry Grid.Row="2" Grid.Column="1" Text="50" Keyboard="Numeric" WidthRequest="80" HorizontalTextAlignment="Center" BackgroundColor="{AppThemeBinding Light=#FEF9E7, Dark=#332D1A}" TextColor="{AppThemeBinding Light=#F39C12, Dark=#F8C471}"/>
-
-                    </Grid>
-
-                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#EEEEEE, Dark=#333333}"/>
-
-                    <!-- المياه ووحدة القياس -->
-                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" RowSpacing="15">
-                        <Label Grid.Row="0" Grid.Column="0" Text="الهدف اليومي للمياه" VerticalOptions="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Entry Grid.Row="0" Grid.Column="1" Text="4" Keyboard="Numeric" WidthRequest="80" HorizontalTextAlignment="Center" BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2C2C2C}" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}"/>
-
-                        <Label Grid.Row="1" Grid.Column="0" Text="وحدة قياس المياه" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Picker Grid.Row="1" Grid.Column="1" WidthRequest="80" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#2196F3, Dark=#64B5F6}" BackgroundColor="Transparent">
-                            <Picker.ItemsSource>
-                                <x:Array Type="{x:Type x:String}">
-                                    <x:String>لتر</x:String>
-                                    <x:String>أكواب</x:String>
-                                </x:Array>
-                            </Picker.ItemsSource>
-                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
-                        </Picker>
-                    </Grid>
-
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{helpers:Translate Settings_UserName}"
+                               FontSize="12"
+                               TextColor="Gray" />
+                        <Entry Text="{Binding UserName}"
+                               Placeholder="{helpers:Translate Settings_UserName}" />
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
-            <!-- قسم التفضيلات (بقى للغة والدارك مود بس) -->
-            <Label Text="التفضيلات" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#212121, Dark=#E0E0E0}" Margin="0,10,0,0"/>
-            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" CornerRadius="12" HasShadow="False" BorderColor="{AppThemeBinding Light=#E0E0E0, Dark=#333333}" Padding="15">
-                <VerticalStackLayout Spacing="15">
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{helpers:Translate Settings_DailyGoals}"
+                           FontSize="17"
+                           FontAttributes="Bold" />
 
-                    <!-- الوضع الليلي -->
-                    <Grid ColumnDefinitions="*, Auto">
-                        <Label Grid.Column="0" Text="الوضع الليلي (Dark Mode)" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Switch Grid.Column="1" IsToggled="False" OnColor="#2196F3"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Calories}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetCaloriesText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{helpers:Translate Settings_WaterGoal}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetWaterLitersText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
                     </Grid>
 
-                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#EEEEEE, Dark=#333333}"/>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Protein}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetProteinText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
 
-                    <!-- لغة التطبيق -->
-                    <Grid ColumnDefinitions="*, Auto">
-                        <Label Grid.Column="0" Text="لغة التطبيق" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#424242, Dark=#CCCCCC}"/>
-                        <Picker Grid.Column="1" WidthRequest="100" TextColor="{AppThemeBinding Light=#2196F3, Dark=#64B5F6}">
-                            <Picker.ItemsSource>
-                                <x:Array Type="{x:Type x:String}">
-                                    <x:String>العربية</x:String>
-                                    <x:String>English</x:String>
-                                </x:Array>
-                            </Picker.ItemsSource>
-                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
-                        </Picker>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Carbs}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetCarbsText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="{helpers:Translate Home_Fat}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetFatsText}" Keyboard="Numeric" />
+                        </VerticalStackLayout>
                     </Grid>
-
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
-            <!-- زر حفظ الإعدادات -->
-            <Button Text="حفظ الإعدادات" BackgroundColor="#4CAF50" TextColor="White" FontAttributes="Bold" CornerRadius="12" HeightRequest="50" Margin="0,10,0,20"/>
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{helpers:Translate Settings_Theme}"
+                           FontSize="17"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="{helpers:Translate Settings_ThemeSystem}"
+                                Command="{Binding ChangeThemeCommand}"
+                                CommandParameter="0"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding ThemeMode}" Value="0">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="{helpers:Translate Settings_ThemeLight}"
+                                Command="{Binding ChangeThemeCommand}"
+                                CommandParameter="1"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding ThemeMode}" Value="1">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="2"
+                                Text="{helpers:Translate Settings_ThemeDark}"
+                                Command="{Binding ChangeThemeCommand}"
+                                CommandParameter="2"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding ThemeMode}" Value="2">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{helpers:Translate Settings_Language}"
+                           FontSize="17"
+                           FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="{helpers:Translate Settings_LangAuto}"
+                                Command="{Binding ChangeLanguageCommand}"
+                                CommandParameter="auto"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedLanguageCode}" Value="auto">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="{helpers:Translate Settings_LangEnglish}"
+                                Command="{Binding ChangeLanguageCommand}"
+                                CommandParameter="en"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedLanguageCode}" Value="en">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="2"
+                                Text="{helpers:Translate Settings_LangArabic}"
+                                Command="{Binding ChangeLanguageCommand}"
+                                CommandParameter="ar"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                                BorderColor="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="10">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedLanguageCode}" Value="ar">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{helpers:Translate Common_Save}"
+                    Command="{Binding SaveSettingsCommand}"
+                    BackgroundColor="#2E7D32"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    CornerRadius="14" />
+
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#2E7D32"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="True">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding StatusMessage}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ToggleHowToUseCommand}" />
+                        </Grid.GestureRecognizers>
+
+                        <Label Grid.Column="0"
+                               Text="{helpers:Translate Settings_HowToUse}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+
+                        <Label Grid.Column="1"
+                               Text="▼"
+                               FontSize="13"
+                               TextColor="Gray"
+                               VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsHowToUseExpanded}" Value="True">
+                                    <Setter Property="Text" Value="▲" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Grid>
+
+                    <Label Text="{helpers:Translate Guide_Body}"
+                           IsVisible="{Binding IsHowToUseExpanded}"
+                           FontSize="13"
+                           LineHeight="1.35"
+                           TextColor="{AppThemeBinding Light=#374151, Dark=#D1D5DB}"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
 
         </VerticalStackLayout>
     </ScrollView>

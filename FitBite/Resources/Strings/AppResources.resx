@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle" xml:space="preserve"><value>FitBite</value></data>
+
+	<!-- Navigation -->
+	<data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+	<data name="Nav_Diet" xml:space="preserve"><value>Diet</value></data>
+	<data name="Nav_AddFood" xml:space="preserve"><value>Add Food</value></data>
+	<data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+
+	<!-- Home & Dashboard -->
+	<data name="Home_Today" xml:space="preserve"><value>Today</value></data>
+	<data name="Home_Calories" xml:space="preserve"><value>Calories</value></data>
+	<data name="Home_Remaining" xml:space="preserve"><value>Remaining</value></data>
+	<data name="Home_Consumed" xml:space="preserve"><value>Consumed</value></data>
+	<data name="Home_Goal" xml:space="preserve"><value>Goal</value></data>
+	<data name="Home_Protein" xml:space="preserve"><value>Protein</value></data>
+	<data name="Home_Carbs" xml:space="preserve"><value>Carbs</value></data>
+	<data name="Home_Fat" xml:space="preserve"><value>Fat</value></data>
+	<data name="Home_Water" xml:space="preserve"><value>Water Intake</value></data>
+	<data name="Home_MealsTitle" xml:space="preserve"><value>Today's Meals</value></data>
+	<data name="Home_AddMeal" xml:space="preserve"><value>Add Meal</value></data>
+	<data name="Home_EmptyMeals" xml:space="preserve"><value>No meals logged yet today</value></data>
+
+	<!-- Units -->
+	<data name="Unit_Kcal" xml:space="preserve"><value>kcal</value></data>
+	<data name="Unit_Gram" xml:space="preserve"><value>g</value></data>
+	<data name="Unit_Liter" xml:space="preserve"><value>L</value></data>
+	<data name="Unit_Milliliter" xml:space="preserve"><value>ml</value></data>
+
+	<!-- Meals -->
+	<data name="Meal_Breakfast" xml:space="preserve"><value>Breakfast</value></data>
+	<data name="Meal_Lunch" xml:space="preserve"><value>Lunch</value></data>
+	<data name="Meal_Dinner" xml:space="preserve"><value>Dinner</value></data>
+	<data name="Meal_Snacks" xml:space="preserve"><value>Snacks</value></data>
+	<data name="Meal_AddSection" xml:space="preserve"><value>New Section</value></data>
+
+	<!-- Add Food & Diet -->
+	<data name="AddFood_Title" xml:space="preserve"><value>Add Food</value></data>
+	<data name="AddFood_SearchPlaceholder" xml:space="preserve"><value>Search saved foods...</value></data>
+	<data name="AddFood_Name" xml:space="preserve"><value>Food Name</value></data>
+	<data name="AddFood_WeightGrams" xml:space="preserve"><value>Weight (g)</value></data>
+	<data name="Diet_Title" xml:space="preserve"><value>My Foods</value></data>
+
+	<!-- Settings -->
+	<data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+	<data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+	<data name="Settings_LangAuto" xml:space="preserve"><value>System Default</value></data>
+	<data name="Settings_LangEnglish" xml:space="preserve"><value>English</value></data>
+	<data name="Settings_LangArabic" xml:space="preserve"><value>العربية</value></data>
+	<data name="Settings_DailyGoals" xml:space="preserve"><value>Daily Goals</value></data>
+	<data name="Settings_WaterGoal" xml:space="preserve"><value>Daily Water Goal (L)</value></data>
+	<data name="Settings_SavedSuccess" xml:space="preserve"><value>Settings saved successfully</value></data>
+
+	<!-- Common -->
+	<data name="Common_Add" xml:space="preserve"><value>Add</value></data>
+	<data name="Common_Edit" xml:space="preserve"><value>Edit</value></data>
+	<data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+	<data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+	<data name="Common_Confirm" xml:space="preserve"><value>Confirm</value></data>
+	<data name="Common_Error" xml:space="preserve"><value>Error</value></data>
+	<data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+	<!-- Water Presets -->
+	<data name="Water_SmallCup" xml:space="preserve"><value>Small Cup</value></data>
+	<data name="Water_MediumCup" xml:space="preserve"><value>Medium Cup</value></data>
+	<data name="Water_LargeCup" xml:space="preserve"><value>Large Cup</value></data>
+	<data name="Water_SmallBottle" xml:space="preserve"><value>Small Bottle</value></data>
+	<data name="Water_RegularBottle" xml:space="preserve"><value>Regular Bottle</value></data>
+	<data name="Water_LargeBottle" xml:space="preserve"><value>Large Bottle</value></data>
+	<data name="Meal_SnackSingle" xml:space="preserve"><value>Snack</value></data>
+	<data name="Water_Disclaimer" xml:space="preserve"><value>Note: Cup and bottle sizes are approximate estimates. For higher accuracy, measure your intake directly.</value></data>
+	<data name="Water_CustomPlaceholder" xml:space="preserve"><value>Amount</value></data>
+	<data name="Meal_SectionNamePrompt" xml:space="preserve"><value>Enter section name (leave empty for automatic Snack name)</value></data>
+	<data name="Water_Undo" xml:space="preserve"><value>Undo</value></data>
+	<data name="Water_MaxLimitError" xml:space="preserve"><value>Maximum allowed per entry is 5 L.</value></data>
+	<data name="Streak_ActiveFormat" xml:space="preserve"><value>{0} Day Streak</value></data>
+	<data name="Streak_BestFormat" xml:space="preserve"><value>Best: {0} days</value></data>
+	<data name="Streak_BrokenMessage" xml:space="preserve"><value>Streak lost. Complete 2 green days in a row to reignite it.</value></data>
+	<data name="Streak_StartHint" xml:space="preserve"><value>Complete 2 green days in a row to start your streak.</value></data>
+	<data name="Calendar_WarningFormat" xml:space="preserve"><value>You missed logging {0}. Tap to complete it before the 48h grace period ends.</value></data>
+	<data name="Calendar_ReadOnlyNotice" xml:space="preserve"><value>The 48-hour grace period has expired. This day is view-only and cannot be edited.</value></data>
+	<data name="Calendar_CorrectedLate" xml:space="preserve"><value>Note: This day was logged late. Try logging on time for better tracking.</value></data>
+	<data name="Calendar_BeforeStart" xml:space="preserve"><value>Before you started using FitBite.</value></data>
+	<data name="Meal_DidNotEat" xml:space="preserve"><value>Didn't eat</value></data>
+	<data name="Meal_SkippedStatus" xml:space="preserve"><value>Marked as: Didn't eat</value></data>
+	<data name="AddFood_TabLog" xml:space="preserve"><value>Log Meal</value></data>
+	<data name="AddFood_TabMyFoods" xml:space="preserve"><value>My Foods</value></data>
+	<data name="AddFood_AddMissingFormat" xml:space="preserve"><value>Add "{0}" to My Foods</value></data>
+	<data name="AddFood_MealSection" xml:space="preserve"><value>Meal</value></data>
+	<data name="AddFood_TargetDate" xml:space="preserve"><value>Logging for</value></data>
+	<data name="AddFood_CreateTitle" xml:space="preserve"><value>Add New Food</value></data>
+	<data name="AddFood_EditTitle" xml:space="preserve"><value>Edit Food</value></data>
+	<data name="AddFood_NameAr" xml:space="preserve"><value>Arabic Name</value></data>
+	<data name="AddFood_NameEn" xml:space="preserve"><value>English Name</value></data>
+	<data name="AddFood_ServingSize" xml:space="preserve"><value>Serving Size (g)</value></data>
+	<data name="AddFood_SaveAndLog" xml:space="preserve"><value>Save &amp; Log Now</value></data>
+	<data name="AddFood_LoggedSuccess" xml:space="preserve"><value>Added to meal successfully</value></data>
+	<data name="AddFood_NoResults" xml:space="preserve"><value>No matching foods found</value></data>
+	<data name="Settings_Profile" xml:space="preserve"><value>Profile</value></data>
+	<data name="Settings_UserName" xml:space="preserve"><value>Your Name</value></data>
+	<data name="Settings_Theme" xml:space="preserve"><value>Appearance</value></data>
+	<data name="Settings_ThemeSystem" xml:space="preserve"><value>System</value></data>
+	<data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value></data>
+	<data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value></data>
+	<data name="Settings_HowToUse" xml:space="preserve"><value>How to Use FitBite</value></data>
+	<data name="Guide_Body" xml:space="preserve"><value>1. Daily Meals: Log Breakfast, Lunch, and Dinner every day. If you skipped a main meal, tap "Didn't eat" so the day counts as complete.
+
+2. Calendar Colors:
+• Dark Gray: Days before you started using FitBite.
+• Green: All main meals logged (or marked didn't eat) and calories stayed within Target + 250 kcal.
+• Yellow: A main meal was missed. You have 48 hours to fix it and turn it green; after 48 hours it becomes view-only.
+• Red: Calories exceeded Target + 250 kcal. This breaks the streak and cannot be fixed.
+
+3. Streak System: Your streak lights up after 2 consecutive green days. If a day turns red or expires yellow, the streak resets and the flame turns gray until you complete 2 new green days.
+
+4. Water Tracking: Use quick cups/bottles or manual ml/L input (max 5 L per entry). Tap Undo anytime to revert your exact last addition.</value></data>
+</root>

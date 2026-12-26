@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="AppTitle" xml:space="preserve"><value>FitBite</value></data>
+
+	<!-- Navigation -->
+	<data name="Nav_Home" xml:space="preserve"><value>الرئيسية</value></data>
+	<data name="Nav_Diet" xml:space="preserve"><value>الأكلات</value></data>
+	<data name="Nav_AddFood" xml:space="preserve"><value>إضافة أكلة</value></data>
+	<data name="Nav_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+
+	<!-- Home & Dashboard -->
+	<data name="Home_Today" xml:space="preserve"><value>اليوم</value></data>
+	<data name="Home_Calories" xml:space="preserve"><value>السعرات</value></data>
+	<data name="Home_Remaining" xml:space="preserve"><value>المتبقي</value></data>
+	<data name="Home_Consumed" xml:space="preserve"><value>المستهلك</value></data>
+	<data name="Home_Goal" xml:space="preserve"><value>الهدف</value></data>
+	<data name="Home_Protein" xml:space="preserve"><value>بروتين</value></data>
+	<data name="Home_Carbs" xml:space="preserve"><value>كارب</value></data>
+	<data name="Home_Fat" xml:space="preserve"><value>دهون</value></data>
+	<data name="Home_Water" xml:space="preserve"><value>شرب المياه</value></data>
+	<data name="Home_MealsTitle" xml:space="preserve"><value>وجبات اليوم</value></data>
+	<data name="Home_AddMeal" xml:space="preserve"><value>إضافة وجبة</value></data>
+	<data name="Home_EmptyMeals" xml:space="preserve"><value>مفيش وجبات متسجلة النهارده لسه</value></data>
+
+	<!-- Units -->
+	<data name="Unit_Kcal" xml:space="preserve"><value>سعرة</value></data>
+	<data name="Unit_Gram" xml:space="preserve"><value>جم</value></data>
+	<data name="Unit_Liter" xml:space="preserve"><value>لتر</value></data>
+	<data name="Unit_Milliliter" xml:space="preserve"><value>مل</value></data>
+
+	<!-- Meals -->
+	<data name="Meal_Breakfast" xml:space="preserve"><value>الفطار</value></data>
+	<data name="Meal_Lunch" xml:space="preserve"><value>الغداء</value></data>
+	<data name="Meal_Dinner" xml:space="preserve"><value>العشاء</value></data>
+	<data name="Meal_Snacks" xml:space="preserve"><value>سناكس</value></data>
+	<data name="Meal_AddSection" xml:space="preserve"><value>قسم جديد</value></data>
+
+	<!-- Add Food & Diet -->
+	<data name="AddFood_Title" xml:space="preserve"><value>إضافة أكلة</value></data>
+	<data name="AddFood_SearchPlaceholder" xml:space="preserve"><value>ابحث في الأكلات المحفوظة...</value></data>
+	<data name="AddFood_Name" xml:space="preserve"><value>اسم الأكلة</value></data>
+	<data name="AddFood_WeightGrams" xml:space="preserve"><value>الوزن (جم)</value></data>
+	<data name="Diet_Title" xml:space="preserve"><value>أكلاتي</value></data>
+
+	<!-- Settings -->
+	<data name="Settings_Title" xml:space="preserve"><value>الإعدادات</value></data>
+	<data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
+	<data name="Settings_LangAuto" xml:space="preserve"><value>لغة الجهاز التلقائية</value></data>
+	<data name="Settings_LangEnglish" xml:space="preserve"><value>English</value></data>
+	<data name="Settings_LangArabic" xml:space="preserve"><value>العربية</value></data>
+	<data name="Settings_DailyGoals" xml:space="preserve"><value>الأهداف اليومية</value></data>
+	<data name="Settings_WaterGoal" xml:space="preserve"><value>هدف المياه اليومي (لتر)</value></data>
+	<data name="Settings_SavedSuccess" xml:space="preserve"><value>تم حفظ الإعدادات بنجاح</value></data>
+
+	<!-- Common -->
+	<data name="Common_Add" xml:space="preserve"><value>إضافة</value></data>
+	<data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+	<data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+	<data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+	<data name="Common_Confirm" xml:space="preserve"><value>تأكيد</value></data>
+	<data name="Common_Error" xml:space="preserve"><value>خطأ</value></data>
+	<data name="Common_Ok" xml:space="preserve"><value>حسناً</value></data>
+	<!-- Water Presets -->
+	<data name="Water_SmallCup" xml:space="preserve"><value>كوباية صغيرة</value></data>
+	<data name="Water_MediumCup" xml:space="preserve"><value>كوباية متوسطة</value></data>
+	<data name="Water_LargeCup" xml:space="preserve"><value>كوباية كبيرة</value></data>
+	<data name="Water_SmallBottle" xml:space="preserve"><value>قزازة صغيرة</value></data>
+	<data name="Water_RegularBottle" xml:space="preserve"><value>قزازة عادية</value></data>
+	<data name="Water_LargeBottle" xml:space="preserve"><value>قزازة كبيرة</value></data>
+	<data name="Meal_SnackSingle" xml:space="preserve"><value>سناك</value></data>
+	<data name="Water_Disclaimer" xml:space="preserve"><value>تنبيه: أحجام الكوبايات والقزايز دي معايير افتراضية تقريبية، ويُنصح بحساب الكمية بدقة أعلى بنفسك.</value></data>
+	<data name="Water_CustomPlaceholder" xml:space="preserve"><value>الكمية</value></data>
+	<data name="Meal_SectionNamePrompt" xml:space="preserve"><value>اكتب اسم القسم (سيبه فاضي عشان يتسمى سناك تلقائي)</value></data>
+	<data name="Water_Undo" xml:space="preserve"><value>تراجع</value></data>
+	<data name="Water_MaxLimitError" xml:space="preserve"><value>الحد الأقصى للإضافة الواحدة هو 5 لتر.</value></data>
+	<data name="Streak_ActiveFormat" xml:space="preserve"><value>ستريك {0} أيام</value></data>
+	<data name="Streak_BestFormat" xml:space="preserve"><value>أعلى ستريك: {0} أيام</value></data>
+	<data name="Streak_BrokenMessage" xml:space="preserve"><value>الستريك وقع! التزم يومين خضر ورا بعض عشان يرجع يولّع تاني.</value></data>
+	<data name="Streak_StartHint" xml:space="preserve"><value>التزم يومين خضر ورا بعض عشان يبدأ الستريك بتاعك.</value></data>
+	<data name="Calendar_WarningFormat" xml:space="preserve"><value>نسيت تسجّل يوم {0}. اضغط هنا عشان تكمله قبل ما مهلة الـ 48 ساعة تخلص.</value></data>
+	<data name="Calendar_ReadOnlyNotice" xml:space="preserve"><value>انتهت مهلة التعديل (48 ساعة). اليوم ده للعرض فقط ومينفعش يتعدل.</value></data>
+	<data name="Calendar_CorrectedLate" xml:space="preserve"><value>تنبيه: اليوم ده اتأخرت في تسجيله، اهتم بالتسجيل في وقته عشان المتابعة تكون أدق.</value></data>
+	<data name="Calendar_BeforeStart" xml:space="preserve"><value>قبل ما تبدأ استخدام فيت بايت.</value></data>
+	<data name="Meal_DidNotEat" xml:space="preserve"><value>ما أكلتش</value></data>
+	<data name="Meal_SkippedStatus" xml:space="preserve"><value>مسجّل: ما أكلتش</value></data>
+	<data name="AddFood_TabLog" xml:space="preserve"><value>تسجيل وجبة</value></data>
+	<data name="AddFood_TabMyFoods" xml:space="preserve"><value>أكلاتي</value></data>
+	<data name="AddFood_AddMissingFormat" xml:space="preserve"><value>أضف "{0}" لأكلاتك</value></data>
+	<data name="AddFood_MealSection" xml:space="preserve"><value>الوجبة</value></data>
+	<data name="AddFood_TargetDate" xml:space="preserve"><value>التسجيل ليوم</value></data>
+	<data name="AddFood_CreateTitle" xml:space="preserve"><value>إضافة صنف جديد</value></data>
+	<data name="AddFood_EditTitle" xml:space="preserve"><value>تعديل الصنف</value></data>
+	<data name="AddFood_NameAr" xml:space="preserve"><value>الاسم بالعربي</value></data>
+	<data name="AddFood_NameEn" xml:space="preserve"><value>الاسم بالإنجليزي</value></data>
+	<data name="AddFood_ServingSize" xml:space="preserve"><value>حجم الحصة (جم)</value></data>
+	<data name="AddFood_SaveAndLog" xml:space="preserve"><value>حفظ وإضافة للوجبة</value></data>
+	<data name="AddFood_LoggedSuccess" xml:space="preserve"><value>تمت الإضافة للوجبة بنجاح</value></data>
+	<data name="AddFood_NoResults" xml:space="preserve"><value>مفيش نتائج مطابقة</value></data>
+	<data name="Settings_Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+	<data name="Settings_UserName" xml:space="preserve"><value>اسمك</value></data>
+	<data name="Settings_Theme" xml:space="preserve"><value>المظهر</value></data>
+	<data name="Settings_ThemeSystem" xml:space="preserve"><value>تلقائي</value></data>
+	<data name="Settings_ThemeLight" xml:space="preserve"><value>فاتح</value></data>
+	<data name="Settings_ThemeDark" xml:space="preserve"><value>داكن</value></data>
+	<data name="Settings_HowToUse" xml:space="preserve"><value>كيف يمكنك استخدام فيت بايت؟</value></data>
+	<data name="Guide_Body" xml:space="preserve"><value>1. الوجبات الأساسية: سجّل الفطار والغداء والعشاء كل يوم. لو في وجبة أساسية ما أكلتهاش، اضغط "ما أكلتش" عشان اليوم يتحسب مكتمل.
+
+2. ألوان الجدول:
+• رمادي غامق: أيام قبل ما تبدأ استخدام التطبيق.
+• أخضر: كل الوجبات الأساسية متسجلة (أكل أو ما أكلتش) وسعراتك في حدود الهدف + 250 سعرة.
+• أصفر: في وجبة أساسية نسيتها، قدامك 48 ساعة تصلّحه ويرجع أخضر، وبعدها بيقفل للعرض فقط.
+• أحمر: تجاوزت الهدف بأكتر من 250 سعرة، وده بيكسر الستريك ومبيتصلحش.
+
+3. نظام الستريك: بيبدأ يولّع بعد يومين خضر متتاليين. لو يوم قلب أحمر أو عدّت مهلة الأصفر، الستريك بيقع والنار بتقلب رمادي لحد ما تكمل يومين خضر جداد.
+
+4. شرب المياه: استخدم الاختيارات السريعة أو الإدخال اليدوي بالمللي أو اللتر (بحد أقصى 5 لتر في المرة)، وزرار التراجع بيرجّع آخر كمية ضفتها بالظبط.</value></data>
+</root>

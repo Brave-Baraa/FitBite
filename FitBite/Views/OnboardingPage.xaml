@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FitBite.ViewModels"
+             x:Class="FitBite.Views.OnboardingPage"
+             x:DataType="vm:OnboardingPageViewModel"
+             FlowDirection="{Binding PageFlowDirection}"
+             BackgroundColor="{AppThemeBinding Light=#EEF2F7, Dark=#0D1117}">
+
+    <ContentPage.Resources>
+        <Style x:Key="PillButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#334155, Dark=#CBD5E1}" />
+            <Setter Property="BorderColor" Value="{AppThemeBinding Light=#CBD5E1, Dark=#30363D}" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,24,16,32" Spacing="16">
+
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="{Binding TitleText}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="{Binding SubtitleText}"
+                       FontSize="13"
+                       TextColor="{AppThemeBinding Light=#5C6672, Dark=#9BA3AF}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding LanguageLabel}" FontSize="14" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="العربية"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding ChangeLanguageCommand}"
+                                CommandParameter="ar">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedLanguageCode}" Value="ar">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#2E7D32" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="English"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding ChangeLanguageCommand}"
+                                CommandParameter="en">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedLanguageCode}" Value="en">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#2E7D32" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+
+                    <Label Text="{Binding NameLabel}" FontSize="13" TextColor="Gray" Margin="0,4,0,0" />
+                    <Entry Text="{Binding UserName}" Placeholder="{Binding NamePlaceholder}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding CalculatorTitle}" FontSize="15" FontAttributes="Bold" />
+                    <Label Text="{Binding CalculatorHint}" FontSize="12" TextColor="Gray" />
+
+                    <Label Text="{Binding GenderLabel}" FontSize="13" TextColor="Gray" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="{Binding MaleLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectGenderCommand}"
+                                CommandParameter="male">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedGender}" Value="male">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#0288D1" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="{Binding FemaleLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectGenderCommand}"
+                                CommandParameter="female">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedGender}" Value="female">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#0288D1" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{Binding AgeLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding AgeText}" Placeholder="20" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{Binding WeightLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding WeightText}" Placeholder="75" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="{Binding HeightLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding HeightText}" Placeholder="175" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="{Binding ActivityLabel}" FontSize="13" TextColor="Gray" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="{Binding ActivityLowLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectActivityCommand}"
+                                CommandParameter="low">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedActivity}" Value="low">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#0288D1" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="{Binding ActivityModerateLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectActivityCommand}"
+                                CommandParameter="moderate">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedActivity}" Value="moderate">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#0288D1" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="2"
+                                Text="{Binding ActivityHighLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectActivityCommand}"
+                                CommandParameter="high">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedActivity}" Value="high">
+                                    <Setter Property="BackgroundColor" Value="#0288D1" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#0288D1" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+
+                    <Label Text="{Binding GoalLabel}" FontSize="13" TextColor="Gray" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="{Binding GoalCutLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectGoalCommand}"
+                                CommandParameter="cut">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedGoal}" Value="cut">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#2E7D32" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="1"
+                                Text="{Binding GoalMaintainLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectGoalCommand}"
+                                CommandParameter="maintain">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedGoal}" Value="maintain">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#2E7D32" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Grid.Column="2"
+                                Text="{Binding GoalBulkLabel}"
+                                Style="{StaticResource PillButtonStyle}"
+                                Command="{Binding SelectGoalCommand}"
+                                CommandParameter="bulk">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedGoal}" Value="bulk">
+                                    <Setter Property="BackgroundColor" Value="#2E7D32" />
+                                    <Setter Property="TextColor" Value="White" />
+                                    <Setter Property="BorderColor" Value="#2E7D32" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+
+                    <Button Text="{Binding CalculateButtonText}"
+                            Command="{Binding CalculateTargetsCommand}"
+                            BackgroundColor="#1F0288D1"
+                            TextColor="#0288D1"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="44" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 18"
+                    Stroke="{AppThemeBinding Light=#99FFFFFF, Dark=#26FFFFFF}"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=#CCFFFFFF, Dark=#CC161B22}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding TargetsTitle}" FontSize="15" FontAttributes="Bold" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding CaloriesLabel}" FontSize="12" TextColor="Gray" />
+                        <Entry Text="{Binding TargetCaloriesText}" Placeholder="2000" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{Binding ProteinLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetProteinText}" Placeholder="140" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{Binding CarbsLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetCarbsText}" Placeholder="210" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="{Binding FatsLabel}" FontSize="12" TextColor="Gray" />
+                            <Entry Text="{Binding TargetFatsText}" Placeholder="60" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding WaterLabel}" FontSize="12" TextColor="Gray" />
+                        <Entry Text="{Binding TargetWaterLitersText}" Placeholder="3.5" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="#EF5350"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="{Binding StartButtonText}"
+                    Command="{Binding CompleteSetupCommand}"
+                    BackgroundColor="#2E7D32"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
